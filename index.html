@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="根据持仓成本、持股数量和卖出情景，在浏览器里计算预计盈亏和持仓收益率。">
+  <meta name="color-scheme" content="light">
+  <title>股票盈亏计算器</title>
+  <style>
+    :root {
+      font-family: "Inter", system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+      color: #25251f;
+      background: #f6f5f0;
+      --surface: #fff;
+      --line: #e8e5de;
+      --muted: #625f54;
+      --accent: #a33f2d;
+      --focus: #a33f2d;
+      --number-font: "Geist", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    h1, h2, p, dl, dd { margin: 0; }
+    input, button { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 66px 0 48px;
+    }
+
+    .page-heading {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      column-gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      width: 54px;
+      height: 54px;
+      padding-bottom: 15px;
+      margin-top: 2px;
+      border-radius: 17px;
+      background: #ab4835;
+      box-shadow: 0 4px 10px #78382424;
+    }
+
+    .brand-mark i {
+      width: 5px;
+      border-radius: 2px;
+      background: #fff9f3;
+    }
+
+    .brand-mark i:nth-child(1) { height: 10px; opacity: .6; }
+    .brand-mark i:nth-child(2) { height: 17px; opacity: .8; }
+    .brand-mark i:nth-child(3) { height: 24px; }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      font-weight: 750;
+      line-height: 1.16;
+      letter-spacing: -.045em;
+    }
+
+    .intro {
+      margin-top: 11px;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 7px 12px;
+      border: 1px solid #deded2;
+      border-radius: 100px;
+      color: #474c40;
+      background: #efefe7;
+      font-size: .75rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .local-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #597451;
+    }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      box-shadow: 0 5px 18px #34302408;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 22px;
+      font-size: 1.125rem;
+      font-weight: 730;
+    }
+
+    .section-symbol {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      border-radius: 9px;
+      background: #f7efea;
+      color: var(--accent);
+    }
+
+    .section-symbol::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid currentColor;
+      border-radius: 3px;
+    }
+
+    .symbol-holdings::before {
+      background: linear-gradient(currentColor, currentColor) center 4px / 7px 1.5px no-repeat,
+                  linear-gradient(currentColor, currentColor) center 8px / 7px 1.5px no-repeat;
+    }
+
+    .symbol-scenario::before {
+      background: radial-gradient(circle, currentColor 1px, transparent 1.2px) 0 0 / 5px 5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px 14px;
+    }
+
+    .field { min-width: 0; }
+    .stock-field { grid-column: 1 / -1; }
+    .field-heading {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-bottom: 8px;
+      font-size: .875rem;
+      font-weight: 650;
+    }
+
+    .field-note {
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .field-helper { margin-top: 6px; }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      overflow: hidden;
+      border: 1px solid #dedbd2;
+      border-radius: 10px;
+      background: #fcfbf8;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px #a33f2d20;
+    }
+
+    .input-box:has([aria-invalid="true"]) { border-color: #ae3b32; }
+
+    .input-box input {
+      width: 100%;
+      min-width: 0;
+      padding: 12px;
+      border: 0;
+      outline: 0;
+      color: #23251f;
+      background: transparent;
+      font: 600 1rem/1.35 var(--number-font);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-box input::placeholder {
+      color: #747269;
+      font: 400 .85rem/1.35 var(--number-font);
+      opacity: 1;
+    }
+
+    .unit {
+      flex: none;
+      padding: 0 12px 0 2px;
+      color: var(--muted);
+      font-size: .75rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .field-error {
+      margin-top: 6px;
+      color: #9e3028;
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+
+    .field-error:empty { display: none; }
+
+    .save-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .save-button, .load-button, .delete-button {
+      min-height: 42px;
+      padding: 8px 15px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: .875rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .save-button { color: #fff; background: var(--accent); }
+    .save-button:hover { background: #8b3426; }
+
+    .load-button {
+      border-color: #ead7cd;
+      color: var(--accent);
+      background: #fffaf7;
+    }
+
+    .load-button:hover { background: #f7efea; }
+
+    .delete-button {
+      border-color: var(--line);
+      color: #9e3028;
+      background: var(--surface);
+    }
+
+    .delete-button:hover { background: #f9eeeb; }
+
+    .save-button:focus-visible, .load-button:focus-visible, .delete-button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .record-status {
+      flex: 1 1 150px;
+      color: #3f6644;
+      font-size: .82rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .record-status[data-state="error"] { color: #9e3028; }
+    .record-status:empty { flex-basis: 0; }
+
+    .scenario {
+      margin-top: 24px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+    }
+
+    .scenario .section-heading { margin-bottom: 15px; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+    .visually-hidden, .mode-choice input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .mode-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 18px;
+      border: 1px solid #ebe8df;
+      border-radius: 12px;
+      background: #f4f2ec;
+    }
+
+    .mode-choice { cursor: pointer; }
+
+    .mode-choice span {
+      display: block;
+      padding: 10px 4px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #57554a;
+      font-size: .875rem;
+      font-weight: 650;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .mode-choice:hover span { color: var(--accent); }
+
+    .mode-choice input:checked + span {
+      border-color: #ead7cd;
+      color: #942f20;
+      background: #fffaf7;
+      box-shadow: 0 1px 2px #5427190a;
+    }
+
+    .mode-choice input:focus-visible + span {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    .change-panel { display: grid; gap: 15px; }
+    #change-note { margin-top: 6px; }
+
+    .basis-choices {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+    }
+
+    .basis-choice {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      gap: 7px;
+      color: #4e4c43;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .basis-choice input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .result-card {
+      display: flex;
+      flex-direction: column;
+      border-color: #232b23;
+      color: #f8f7ef;
+      background: radial-gradient(ellipse at 95% 0, #354135, transparent 63%), #252c25;
+      box-shadow: 0 7px 20px #242b2423;
+      --outcome: #f8f7ef;
+    }
+
+    .result-card[data-state="gain"] { --outcome: #ffb7a3; }
+    .result-card[data-state="loss"] { --outcome: #b8d9b0; }
+    .result-card .section-heading { margin-bottom: 18px; }
+
+    .result-card .section-symbol {
+      color: #d1dfc8;
+      background: #ffffff17;
+    }
+
+    .symbol-result::before {
+      border-width: 0 0 1.5px 1.5px;
+      border-radius: 0 0 0 2px;
+      background: linear-gradient(currentColor, currentColor) 3px 8px / 2px 4px no-repeat,
+                  linear-gradient(currentColor, currentColor) 6px 5px / 2px 7px no-repeat,
+                  linear-gradient(currentColor, currentColor) 9px 2px / 2px 10px no-repeat;
+    }
+
+    .result-headline {
+      display: grid;
+      align-items: center;
+      min-height: 171px;
+      margin-bottom: 18px;
+      padding: 14px 0 17px;
+      border-bottom: 1px solid #ffffff2a;
+    }
+
+    .result-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--outcome);
+      font-size: .875rem;
+      font-weight: 650;
+    }
+
+    .result-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      color: inherit;
+      background: currentColor;
+    }
+
+    #empty-state .result-label { color: #c1cbba; }
+    #empty-state .result-label::before { background: transparent; }
+
+    .result-amount {
+      margin-top: 6px;
+      color: var(--outcome);
+      font: 700 clamp(2.6rem, 4.2vw, 4rem)/1.08 var(--number-font);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.049em;
+      overflow-wrap: anywhere;
+    }
+
+    #empty-state .result-amount { color: #f3f2e8; }
+
+    .empty-message {
+      margin-top: 8px;
+      color: #c1cbba;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 23px;
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 14px 15px;
+      border: 1px solid #ffffff19;
+      border-radius: 11px;
+      background: #ffffff08;
+    }
+
+    .metric dt {
+      margin-bottom: 6px;
+      color: #c1cbba;
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+
+    .metric dd {
+      color: #f8f7ef;
+      font: 650 1.22rem/1.2 var(--number-font);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .metric #result-return { color: var(--outcome); }
+
+    .metric-detail {
+      display: block;
+      margin-top: 6px;
+      color: #c1cbba;
+      font: 400 .75rem/1.4 system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    }
+
+    .metric-detail strong { color: #f8f7ef; }
+
+    .metric-unit {
+      margin-left: 4px;
+      color: #c1cbba;
+      font: 400 .71rem/1.4 system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+      white-space: nowrap;
+    }
+
+    .result-card[data-state="empty"] .metric-unit { display: none; }
+
+    .formula {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid #ffffff1e;
+      color: #c1cbba;
+      font-size: .76rem;
+      line-height: 1.6;
+    }
+
+    .info-symbol {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 14px;
+      width: 14px;
+      height: 14px;
+      margin-top: 3px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font: 600 9px/1 Arial, sans-serif;
+    }
+
+    .records-card {
+      margin-top: 22px;
+      background: var(--surface);
+      box-shadow: 0 5px 18px #34302408;
+    }
+
+    .records-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 7px 14px;
+      margin-bottom: 14px;
+    }
+
+    .records-heading .section-heading { margin: 0; }
+    .records-card .record-status:not(:empty) { margin-bottom: 10px; }
+
+    .record-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .saved-record {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fcfbf8;
+    }
+
+    .saved-name {
+      display: block;
+      font-size: .91rem;
+      overflow-wrap: anywhere;
+    }
+
+    .saved-record .field-note { margin-top: 3px; }
+
+    .record-actions { display: flex; gap: 6px; }
+
+    @media (max-width: 850px) {
+      .page { width: min(680px, calc(100% - 48px)); padding-top: 46px; }
+      .calculator { grid-template-columns: 1fr; gap: 16px; }
+      .page-heading { margin-bottom: 27px; }
+      .records-card { margin-top: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .page { width: calc(100% - 28px); padding: 30px 0 28px; }
+      .page-heading { grid-template-columns: auto minmax(0, 1fr); gap: 11px 12px; }
+      .brand-mark { width: 42px; height: 42px; padding-bottom: 10px; border-radius: 13px; }
+      .brand-mark i:nth-child(3) { height: 22px; }
+      .intro { margin-top: 7px; font-size: .86rem; }
+      .local-badge { grid-column: 2; justify-self: start; margin: 0; padding: 5px 9px; }
+      .card { padding: 19px; border-radius: 18px; }
+      .form-grid { column-gap: 10px; }
+      .input-box input { padding-inline: 10px; }
+      .unit { padding-right: 9px; }
+      .metric { padding: 12px; }
+      .record-actions button { padding-inline: 10px; }
+    }
+
+    @media (max-width: 330px) {
+      .page-heading { grid-template-columns: minmax(0, 1fr); }
+      .local-badge { grid-column: 1; }
+      .form-grid, .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-heading">
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <h1>股票盈亏计算器</h1>
+        <p class="intro">输入持仓信息，按目标价或涨跌幅估算卖出后的盈亏。</p>
+      </div>
+      <span class="local-badge">本地计算</span>
+    </header>
+
+    <div class="calculator">
+      <form class="card entry-card" id="calculator-form" autocomplete="off" novalidate>
+        <section aria-labelledby="holdings-title">
+          <h2 class="section-heading" id="holdings-title" tabindex="-1"><span class="section-symbol symbol-holdings" aria-hidden="true"></span>持仓信息</h2>
+          <div class="form-grid">
+            <div class="field stock-field">
+              <label class="field-heading" for="stock-name">股票名称</label>
+              <div class="input-box">
+                <input id="stock-name" type="text" placeholder="例如 贵州茅台" aria-describedby="stock-name-error">
+              </div>
+              <p class="field-error" id="stock-name-error"></p>
+            </div>
+            <div class="field">
+              <label class="field-heading" for="cost">持仓成本价<span class="visually-hidden">（元/股）</span></label>
+              <div class="input-box">
+                <input id="cost" type="text" inputmode="decimal" placeholder="例如 10.00" aria-describedby="cost-error">
+                <span class="unit" aria-hidden="true">元/股</span>
+              </div>
+              <p class="field-error" id="cost-error"></p>
+            </div>
+            <div class="field">
+              <label class="field-heading" for="quantity">持股数量<span class="visually-hidden">（股）</span></label>
+              <div class="input-box">
+                <input id="quantity" type="text" inputmode="numeric" placeholder="例如 1000" aria-describedby="quantity-error">
+                <span class="unit" aria-hidden="true">股</span>
+              </div>
+              <p class="field-error" id="quantity-error"></p>
+            </div>
+            <div class="field">
+              <label class="field-heading" for="sell-quantity">卖出数量<span class="visually-hidden">（股）</span></label>
+              <div class="input-box">
+                <input id="sell-quantity" type="text" inputmode="numeric" placeholder="例如 300" aria-describedby="sell-quantity-note sell-quantity-error">
+                <span class="unit" aria-hidden="true">股</span>
+              </div>
+              <p class="field-note field-helper" id="sell-quantity-note">留空按全部持股计算</p>
+              <p class="field-error" id="sell-quantity-error"></p>
+            </div>
+            <div class="field">
+              <label class="field-heading" for="fee">预计卖出费用<span class="visually-hidden">（元）</span></label>
+              <div class="input-box">
+                <input id="fee" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="fee-note fee-error">
+                <span class="unit" aria-hidden="true">元</span>
+              </div>
+              <p class="field-note field-helper" id="fee-note">留空按 0 元计算</p>
+              <p class="field-error" id="fee-error"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-title">
+          <h2 class="section-heading" id="scenario-title"><span class="section-symbol symbol-scenario" aria-hidden="true"></span>卖出情景</h2>
+          <fieldset>
+            <legend class="visually-hidden">测算方式</legend>
+            <div class="mode-options">
+              <label class="mode-choice"><input type="radio" name="mode" value="target" checked><span>按目标价</span></label>
+              <label class="mode-choice"><input type="radio" name="mode" value="change"><span>按涨跌幅</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="target-panel">
+            <label class="field-heading" for="target">目标卖出价<span class="visually-hidden">（元/股）</span></label>
+            <div class="input-box">
+              <input id="target" type="text" inputmode="decimal" placeholder="例如 12.00" aria-describedby="target-error">
+              <span class="unit" aria-hidden="true">元/股</span>
+            </div>
+            <p class="field-error" id="target-error"></p>
+          </div>
+          <div class="change-panel" id="change-panel" hidden>
+            <div class="field">
+              <label class="field-heading" for="change">涨跌幅<span class="visually-hidden">（%）</span></label>
+              <div class="input-box">
+                <input id="change" type="text" placeholder="例如 10 或 -10" aria-describedby="change-note change-error">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="field-note" id="change-note">正数表示上涨，负数表示下跌。</p>
+              <p class="field-error" id="change-error"></p>
+            </div>
+            <fieldset aria-describedby="basis-note">
+              <legend class="field-heading">涨跌幅基准</legend>
+              <div class="basis-choices">
+                <label class="basis-choice"><input type="radio" name="basis" value="cost" checked>持仓成本价</label>
+                <label class="basis-choice"><input type="radio" name="basis" value="current">当前股价</label>
+              </div>
+              <p class="field-note" id="basis-note">基准只用于推算目标价，盈亏始终按持仓成本计算。</p>
+            </fieldset>
+            <div class="field" id="current-panel" hidden>
+              <label class="field-heading" for="current">当前股价<span class="visually-hidden">（元/股）</span></label>
+              <div class="input-box">
+                <input id="current" type="text" inputmode="decimal" placeholder="例如 8.00" aria-describedby="current-error">
+                <span class="unit" aria-hidden="true">元/股</span>
+              </div>
+              <p class="field-error" id="current-error"></p>
+            </div>
+          </div>
+          <noscript><p class="field-error">请在浏览器中启用 JavaScript 后使用计算器。</p></noscript>
+        </section>
+        <div class="save-actions">
+          <button class="save-button" type="button" id="save-record">保存记录</button>
+          <p class="record-status" id="record-status" role="status" aria-atomic="true"></p>
+        </div>
+      </form>
+
+      <section class="card result-card" id="result-card" data-state="empty" aria-labelledby="result-title">
+        <h2 class="section-heading" id="result-title"><span class="section-symbol symbol-result" aria-hidden="true"></span>测算结果</h2>
+        <div class="result-headline" role="status" aria-atomic="true">
+          <div id="empty-state">
+            <p class="result-label">预计盈亏</p>
+            <p class="result-amount" aria-hidden="true">—</p>
+            <p class="empty-message" id="empty-message">请输入持仓成本价、持股数量和目标卖出价。</p>
+          </div>
+          <div id="result-content" hidden>
+            <p class="result-label" id="result-label"></p>
+            <p class="result-amount" id="result-amount"></p>
+          </div>
+        </div>
+        <dl class="metrics">
+          <div class="metric"><dt id="result-return-label">持仓收益率</dt><dd id="result-return">—</dd></div>
+          <div class="metric"><dt>目标卖出价</dt><dd><span id="result-target">—</span><span class="metric-unit">元/股</span></dd></div>
+          <div class="metric">
+            <dt>持仓总成本</dt>
+            <dd>
+              <span id="result-cost">—</span>
+              <span class="metric-detail" id="sold-cost-detail" hidden>卖出部分成本 <strong id="result-sold-cost">—</strong></span>
+            </dd>
+          </div>
+          <div class="metric"><dt>预计卖出市值</dt><dd id="result-value">—</dd></div>
+        </dl>
+        <p class="formula"><span class="info-symbol" aria-hidden="true">i</span><span>预计盈亏 = 预计卖出市值 − 本次卖出成本 − 预计卖出费用</span></p>
+      </section>
+    </div>
+    <section class="card records-card" aria-labelledby="records-title">
+      <div class="records-heading">
+        <h2 class="section-heading" id="records-title" tabindex="-1">已保存的记录</h2>
+        <p class="field-note">记录保存在当前浏览器中</p>
+      </div>
+      <p class="record-status" id="records-status" role="status" aria-atomic="true"></p>
+      <p class="field-note" id="records-empty">还没有保存记录。</p>
+      <ul class="record-list" id="saved-records" aria-label="已保存的记录"></ul>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const fieldRules = {
+        cost: { label: '持仓成本价', decimals: 4, minimum: 1n },
+        quantity: { label: '持股数量', decimals: 0, minimum: 1n },
+        'sell-quantity': { label: '卖出数量', decimals: 0, minimum: 1n, defaultValue: null },
+        fee: { label: '预计卖出费用', decimals: 2, minimum: 0n, defaultValue: 0n },
+        target: { label: '目标卖出价', decimals: 4, minimum: 0n },
+        change: { label: '涨跌幅', decimals: 2, minimum: -10000n },
+        current: { label: '当前股价', decimals: 4, minimum: 1n }
+      };
+
+      const node = (id) => document.getElementById(id);
+      const inputs = Object.fromEntries(Object.keys(fieldRules).map((name) => [name, node(name)]));
+      const stockName = node('stock-name');
+      const recordStatus = node('record-status');
+      const recordsStatus = node('records-status');
+      const recordsEmpty = node('records-empty');
+      const savedRecords = node('saved-records');
+      const resultCard = node('result-card');
+      const resultContent = node('result-content');
+      const emptyState = node('empty-state');
+      const emptyMessage = node('empty-message');
+      const resultLabel = node('result-label');
+      const resultAmount = node('result-amount');
+      const resultReturn = node('result-return');
+      const resultReturnLabel = node('result-return-label');
+      const resultTarget = node('result-target');
+      const resultCost = node('result-cost');
+      const soldCostDetail = node('sold-cost-detail');
+      const resultSoldCost = node('result-sold-cost');
+      const resultValue = node('result-value');
+      const targetPanel = node('target-panel');
+      const changePanel = node('change-panel');
+      const currentPanel = node('current-panel');
+
+      const wholePercent = 10000n;
+      const priceToCalculationUnits = 10000n;
+      const centsToCalculationUnits = 1000000n;
+
+      function readField(name) {
+        const rule = fieldRules[name];
+        const raw = inputs[name].value.trim().normalize('NFKC').replace(/^−/, '-');
+        if (raw === '') {
+          return rule.defaultValue === undefined ? { missing: true } : { value: rule.defaultValue };
+        }
+
+        if (rule.decimals === 0) {
+          const error = `${rule.label}必须是正整数`;
+          if (!/^\+?\d+$/.test(raw)) return { error };
+          const value = BigInt(raw);
+          return value < rule.minimum ? { error } : { value };
+        }
+
+        const parts = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/.exec(raw);
+        if (!parts) {
+          return { error: `请输入有效的${rule.label}` };
+        }
+
+        const whole = BigInt(parts[2] ?? '0');
+        const fraction = parts[3] ?? parts[4] ?? '';
+        const negative = parts[1] === '-';
+        if (name === 'change' && negative && (whole > 100n || (whole === 100n && /[1-9]/.test(fraction)))) {
+          return { error: '跌幅不能超过 100%' };
+        }
+        if (fraction.length > rule.decimals) {
+          return { error: `${rule.label}最多输入${rule.decimals === 4 ? '四' : '两'}位小数` };
+        }
+
+        const unsigned = whole * 10n ** BigInt(rule.decimals) + BigInt(fraction.padEnd(rule.decimals, '0'));
+        const value = negative ? -unsigned : unsigned;
+        if (value < rule.minimum) {
+          return { error: `${rule.label}必须${rule.minimum === 0n ? '大于或等于' : '大于'} 0` };
+        }
+        return { value };
+      }
+
+      function setFieldError(name, message) {
+        const input = node(name);
+        node(`${name}-error`).textContent = message;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+        } else {
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function absolute(value) {
+        return value < 0n ? -value : value;
+      }
+
+      function roundedDivision(numerator, denominator) {
+        const rounded = (absolute(numerator) + denominator / 2n) / denominator;
+        return numerator < 0n ? -rounded : rounded;
+      }
+
+      function fixedNumber(value, decimals, minimumDecimals = decimals) {
+        const digits = absolute(value).toString().padStart(decimals + 1, '0');
+        const whole = digits.slice(0, -decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        let fraction = digits.slice(-decimals);
+        while (fraction.length > minimumDecimals && fraction.endsWith('0')) {
+          fraction = fraction.slice(0, -1);
+        }
+        return `${value < 0n ? '−' : ''}${whole}.${fraction}`;
+      }
+
+      function formatAmount(calculationUnits) {
+        return `¥${fixedNumber(roundedDivision(calculationUnits, centsToCalculationUnits), 2)}`;
+      }
+
+      function showUnavailable(message) {
+        resultCard.dataset.state = 'empty';
+        resultContent.hidden = true;
+        emptyState.hidden = false;
+        emptyMessage.textContent = message;
+        resultLabel.textContent = '';
+        resultAmount.textContent = '';
+        resultReturnLabel.textContent = '持仓收益率';
+        soldCostDetail.hidden = true;
+        for (const metric of [resultReturn, resultTarget, resultCost, resultSoldCost, resultValue]) {
+          metric.textContent = '—';
+        }
+      }
+
+      function showResult(values, usesChange, usesCurrent, sellQuantity) {
+        const basisPrice = usesCurrent ? values.current : values.cost;
+        const targetPrice = usesChange
+          ? basisPrice * (wholePercent + values.change)
+          : values.target * priceToCalculationUnits;
+        const costPerShare = values.cost * priceToCalculationUnits;
+        const cost = costPerShare * sellQuantity;
+        const gross = targetPrice * sellQuantity;
+        const profit = gross - cost - values.fee * centsToCalculationUnits;
+        const rate = roundedDivision(profit * wholePercent, cost);
+        const state = profit > 0n ? 'gain' : profit < 0n ? 'loss' : 'flat';
+        const partialSale = sellQuantity < values.quantity;
+
+        emptyState.hidden = true;
+        resultContent.hidden = false;
+        resultCard.dataset.state = state;
+        resultLabel.textContent = { gain: '预计盈利', loss: '预计亏损', flat: '预计持平' }[state];
+        resultAmount.textContent = formatAmount(absolute(profit));
+        resultReturnLabel.textContent = partialSale ? '卖出部分收益率' : '持仓收益率';
+        resultReturn.textContent = `${rate > 0n ? '+' : ''}${fixedNumber(rate, 2)}%`;
+        resultTarget.textContent = fixedNumber(roundedDivision(targetPrice, priceToCalculationUnits), 4, 2);
+        resultCost.textContent = formatAmount(costPerShare * values.quantity);
+        soldCostDetail.hidden = !partialSale;
+        resultSoldCost.textContent = partialSale ? formatAmount(cost) : '—';
+        resultValue.textContent = formatAmount(gross);
+      }
+
+      function update() {
+        const usesChange = document.querySelector('input[name="mode"]:checked').value === 'change';
+        const usesCurrent = usesChange && document.querySelector('input[name="basis"]:checked').value === 'current';
+        targetPanel.hidden = usesChange;
+        changePanel.hidden = !usesChange;
+        currentPanel.hidden = !usesCurrent;
+
+        const activeFields = new Set(['cost', 'quantity', 'sell-quantity', 'fee', usesChange ? 'change' : 'target']);
+        if (usesCurrent) activeFields.add('current');
+
+        const missing = [];
+        const invalid = [];
+        const values = {};
+        for (const [name, rule] of Object.entries(fieldRules)) {
+          const field = activeFields.has(name) ? readField(name) : {};
+          setFieldError(name, field.error ?? '');
+          if (field.missing) missing.push(rule.label);
+          if (field.error) invalid.push(rule.label);
+          values[name] = field.value;
+        }
+
+        const sellQuantity = values['sell-quantity'] ?? values.quantity;
+        if (values.quantity !== undefined && sellQuantity > values.quantity) {
+          setFieldError('sell-quantity', '卖出数量不能超过持股数量');
+          invalid.push(fieldRules['sell-quantity'].label);
+        }
+
+        if (missing.length || invalid.length) {
+          const instructions = [];
+          if (missing.length) instructions.push(`请填写${missing.join('、')}`);
+          if (invalid.length) instructions.push(`请检查${invalid.join('、')}`);
+          showUnavailable(`${instructions.join('，')}。`);
+          return;
+        }
+
+        showResult(values, usesChange, usesCurrent, sellQuantity);
+      }
+
+      const recordKeyPrefix = 'stock-profit-calculator:record:v1:';
+
+      function normalizeSavedRecord(record) {
+        if (typeof record?.name !== 'string' || !record.name.trim()
+          || !['target', 'change'].includes(record.mode)
+          || !['cost', 'current'].includes(record.basis)
+          || typeof record.savedAt !== 'number' || !Number.isFinite(new Date(record.savedAt).getTime())
+          || !record.fields || typeof record.fields !== 'object' || Array.isArray(record.fields)) {
+          return null;
+        }
+
+        const fields = Object.fromEntries(Object.keys(inputs).map((name) => {
+          const value = record.fields[name];
+          return [name, typeof value === 'string' ? value : ''];
+        }));
+        return { name: record.name.trim(), mode: record.mode, basis: record.basis, fields, savedAt: record.savedAt };
+      }
+
+      function readSavedRecords() {
+        const storage = window.localStorage;
+        const seenKeys = new Set();
+        const records = [];
+
+        for (let index = 0; index < storage.length; index += 1) {
+          const key = storage.key(index);
+          if (!key?.startsWith(recordKeyPrefix) || seenKeys.has(key)) continue;
+          seenKeys.add(key);
+
+          const data = storage.getItem(key);
+          let parsed;
+          try {
+            parsed = JSON.parse(data);
+          } catch {
+            continue;
+          }
+
+          const record = normalizeSavedRecord(parsed);
+          if (record) records.push({ ...record, key });
+        }
+
+        return records.sort((first, second) => second.savedAt - first.savedAt || second.key.localeCompare(first.key));
+      }
+
+      function saveRecord(record) {
+        const snapshot = normalizeSavedRecord(record);
+        if (!snapshot) throw new Error('Invalid stock record');
+
+        const existing = readSavedRecords().find((saved) => saved.name === snapshot.name);
+        const key = existing?.key ?? `${recordKeyPrefix}name:${JSON.stringify(snapshot.name)}`;
+        window.localStorage.setItem(key, JSON.stringify(snapshot));
+        return existing !== undefined;
+      }
+
+      const savedDateFormat = new Intl.DateTimeFormat('zh-CN', {
+        dateStyle: 'medium', timeStyle: 'medium', hour12: false
+      });
+
+      function setRecordStatus(status, message, state = '') {
+        status.textContent = message;
+        status.dataset.state = state;
+      }
+
+      function loadRecord(record) {
+        stockName.value = record.name;
+        setFieldError('stock-name', '');
+        for (const [name, input] of Object.entries(inputs)) {
+          input.value = record.fields[name] ?? '';
+        }
+        document.querySelector(`input[name="mode"][value="${record.mode}"]`).checked = true;
+        document.querySelector(`input[name="basis"][value="${record.basis}"]`).checked = true;
+        update();
+        setRecordStatus(recordStatus, `已载入「${record.name}」。`);
+        node('holdings-title').focus();
+      }
+
+      function deleteRecord(record) {
+        try {
+          window.localStorage.removeItem(record.key);
+        } catch {
+          setRecordStatus(recordsStatus, '删除失败。请检查浏览器是否允许本地存储。', 'error');
+          return;
+        }
+
+        renderSavedRecords();
+        setRecordStatus(recordsStatus, `已删除「${record.name}」。`);
+        node('records-title').focus();
+      }
+
+      function recordItem(record) {
+        const item = document.createElement('li');
+        item.className = 'saved-record';
+
+        const details = document.createElement('div');
+        const name = document.createElement('strong');
+        name.className = 'saved-name';
+        name.textContent = record.name;
+        const metadata = document.createElement('p');
+        metadata.className = 'field-note';
+        const mode = record.mode === 'change' ? '按涨跌幅' : '按目标价';
+        metadata.textContent = `${mode} · ${savedDateFormat.format(record.savedAt)}`;
+        details.append(name, metadata);
+
+        const loadButton = document.createElement('button');
+        loadButton.type = 'button';
+        loadButton.className = 'load-button';
+        loadButton.textContent = '载入';
+        loadButton.setAttribute('aria-label', `载入「${record.name}」 ${metadata.textContent}`);
+        loadButton.addEventListener('click', () => loadRecord(record));
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'delete-button';
+        deleteButton.textContent = '删除';
+        deleteButton.setAttribute('aria-label', `删除「${record.name}」 ${metadata.textContent}`);
+        deleteButton.addEventListener('click', () => deleteRecord(record));
+
+        const actions = document.createElement('div');
+        actions.className = 'record-actions';
+        actions.append(loadButton, deleteButton);
+        item.append(details, actions);
+        return item;
+      }
+
+      function renderSavedRecords() {
+        let records;
+        try {
+          records = readSavedRecords();
+        } catch {
+          savedRecords.replaceChildren();
+          recordsEmpty.hidden = false;
+          recordsEmpty.textContent = '当前浏览器无法读取本地记录。';
+          return;
+        }
+
+        savedRecords.replaceChildren(...records.map(recordItem));
+        recordsEmpty.hidden = records.length > 0;
+        recordsEmpty.textContent = '还没有保存记录。';
+      }
+
+      function saveCurrentRecord() {
+        const name = stockName.value.trim();
+        if (!name) {
+          setRecordStatus(recordStatus, '');
+          setFieldError('stock-name', '请填写股票名称后再保存。');
+          stockName.focus();
+          return;
+        }
+
+        const record = {
+          name,
+          mode: document.querySelector('input[name="mode"]:checked').value,
+          basis: document.querySelector('input[name="basis"]:checked').value,
+          fields: Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, input.value])),
+          savedAt: Date.now()
+        };
+        let updated;
+        try {
+          updated = saveRecord(record);
+        } catch {
+          setRecordStatus(recordStatus, '保存失败。请检查浏览器是否允许本地存储或存储空间是否已满。', 'error');
+          return;
+        }
+
+        setFieldError('stock-name', '');
+        setRecordStatus(recordStatus, `已${updated ? '更新' : '保存'}「${name}」。`);
+        setRecordStatus(recordsStatus, '');
+        renderSavedRecords();
+      }
+
+      node('calculator-form').addEventListener('submit', (event) => event.preventDefault());
+      node('save-record').addEventListener('click', saveCurrentRecord);
+      stockName.addEventListener('input', () => setFieldError('stock-name', ''));
+      window.addEventListener('storage', (event) => {
+        if (event.key === null || event.key.startsWith(recordKeyPrefix)) renderSavedRecords();
+      });
+
+      for (const input of Object.values(inputs)) {
+        input.addEventListener('input', update);
+      }
+      for (const radio of document.querySelectorAll('input[name="mode"], input[name="basis"]')) {
+        radio.addEventListener('change', update);
+      }
+      update();
+      renderSavedRecords();
+    })();
+  </script>
+</body>
+</html>
