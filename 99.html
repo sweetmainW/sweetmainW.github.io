@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>99 奖学金 · 年度结算</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: #181e34;
+      background: #f3f5fb;
+      --muted: #535e78;
+      --line: #e0e5f0;
+      --accent: #343fc4;
+      --track: #e9edfa;
+      --success: #18644a;
+      --success-background: #e7f5ed;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.55; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(100% - 48px, 1120px); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); background: #fff; }
+    .topbar-inner, .brand, .tools, .card-heading, .entry-actions,
+    .progress-label, .breakdown-line, .summary-total, .dialog-actions {
+      display: flex;
+      align-items: center;
+    }
+    .topbar-inner { min-height: 70px; justify-content: space-between; gap: 16px; }
+    .brand { gap: 11px; font-weight: 750; white-space: nowrap; }
+    .brand-mark {
+      display: grid;
+      width: 50px;
+      height: 38px;
+      place-content: center;
+      border-radius: 11px;
+      background: #252d86;
+      color: #ffe292;
+      font-size: 1.125rem;
+      font-weight: 850;
+      letter-spacing: -.06em;
+    }
+    .tools { flex-wrap: wrap; gap: 12px; }
+    .save-status, .muted { color: var(--muted); }
+    .save-status { font-size: .875rem; }
+    .button {
+      min-height: 40px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: #303b62;
+      font-weight: 650;
+      font-size: .875rem;
+    }
+    .button:hover { border-color: #aab3d7; background: #f5f6ff; }
+    .button-accent { color: var(--accent); background: #f1f2ff; border-color: #d9dcfe; }
+    .button-danger { color: #fff; background: #a5263b; border-color: #a5263b; }
+    .button-danger:hover { color: #fff; background: #851e30; border-color: #851e30; }
+
+    main { padding-block: 30px 25px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: clamp(24px, 4.2vw, 48px);
+      border-radius: 25px;
+      background: linear-gradient(119deg, #181e57, #343db0);
+      color: #fff;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: auto -75px -240px auto;
+      width: 450px;
+      aspect-ratio: 1;
+      border: 1px solid #d6dbff36;
+      border-radius: 50%;
+      box-shadow: 0 0 0 39px #d6dbff12, 0 0 0 78px #d6dbff0e, 0 0 0 117px #d6dbff09;
+      pointer-events: none;
+    }
+    .hero h1 {
+      margin-bottom: 15px;
+      font-size: clamp(1.85rem, 4.3vw, 3rem);
+      font-weight: 800;
+      line-height: 1.19;
+      letter-spacing: -.04em;
+    }
+    .year-form {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: #edf0ff;
+      font-size: .875rem;
+    }
+    .year-form input {
+      width: 5rem;
+      min-height: 36px;
+      padding-block: 4px;
+      color: #272e64;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .year-form .button { min-height: 36px; padding-block: 4px; }
+    .hero-progress { width: min(100%, 305px); }
+    .progress-label { justify-content: space-between; gap: 10px; }
+    .progress-label strong, .money, .score-result { font-variant-numeric: tabular-nums; }
+    .hero-progress .progress-label { margin-bottom: 8px; color: #edf0ff; font-size: .9rem; }
+    progress {
+      display: block;
+      width: 100%;
+      height: 8px;
+      overflow: hidden;
+      appearance: none;
+      border: 0;
+      border-radius: 99px;
+      color: var(--accent);
+      background: var(--track);
+    }
+    progress::-webkit-progress-bar { background: var(--track); }
+    progress::-webkit-progress-value { background: currentColor; border-radius: inherit; }
+    progress::-moz-progress-bar { background: currentColor; border-radius: inherit; }
+    .hero progress { --track: #ffffff31; color: #ffe092; }
+    .hero-total { padding-left: 34px; border-left: 1px solid #ffffff40; }
+    .hero-total p { color: #edf0ff; }
+    .hero-total .money {
+      color: #ffe092;
+      font-size: clamp(2.45rem, 6.5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      overflow-wrap: anywhere;
+      margin-block: 4px 8px;
+    }
+    .hero-total .muted { font-size: .875rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(246px, 1fr);
+      gap: 22px;
+      align-items: start;
+      margin-top: 25px;
+    }
+    .records { display: grid; gap: 15px; min-width: 0; }
+    .section-title { font-size: 1.25rem; line-height: 1.3; }
+    .card, .summary {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 3px 9px #17214e06;
+    }
+    .card, .summary { padding: 19px; }
+    .card-heading { justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .card-heading h3 { font-size: 1.065rem; line-height: 1.35; }
+    .pill {
+      flex: none;
+      border-radius: 99px;
+      padding: 3px 9px;
+      background: #eef0ff;
+      color: #353f91;
+      font-size: .8125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .pill[data-earned="true"] { color: var(--success); background: var(--success-background); }
+    .help { font-size: .875rem; color: var(--muted); }
+    .form-area { margin-top: 13px; }
+    .form-area .help { margin-top: 8px; }
+    .field-error { display: none; margin-top: 6px; color: #a5263b; font-size: .875rem; }
+    .form-area:has(input:invalid) > .field-error { display: block; }
+    input, select {
+      min-width: 0;
+      width: 100%;
+      min-height: 42px;
+      padding: 7px 10px;
+      border: 1px solid #cdd5e8;
+      border-radius: 8px;
+      background: #fbfcff;
+      color: #181e34;
+    }
+    input::placeholder { color: #66728b; }
+    :focus-visible { outline: 3px solid #5c67df; outline-offset: 2px; }
+    input:invalid { border-color: #b6233a; }
+    .score-grid, .skill-grid {
+      display: grid;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-grid { grid-template-columns: minmax(0, 1.5fr) minmax(78px, 1fr) 50px 50px; }
+    .skill-grid { grid-template-columns: minmax(0, 1fr) 50px 50px; }
+    .entry-labels { margin-bottom: 5px; font-size: .875rem; color: var(--muted); }
+    .entry-labels span:last-child { text-align: right; }
+    .entry-list { display: grid; gap: 8px; }
+    .entry-result { min-width: 48px; text-align: right; font-weight: 720; font-size: .875rem; }
+    .entry-result[data-earned="true"] { color: var(--success); }
+    .entry-actions { justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .remove-entry { height: 42px; padding-inline: 9px; color: #535e78; }
+    .supplement-skills { margin-bottom: 8px; }
+    .supplement-skills .button { margin: 4px 0 0 4px; }
+    .votes { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+    .field-label { display: block; margin-bottom: 4px; color: #394363; font-size: .875rem; }
+    select {
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #535e78 50%), linear-gradient(135deg, #535e78 50%, transparent 50%);
+      background-position: right 13px center, right 8px center;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 25px;
+    }
+    .targets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .target-input {
+      display: grid;
+      grid-template-columns: minmax(0, 155px) auto;
+      align-items: center;
+      justify-content: start;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    .target-input input { font-size: 1rem; }
+    .target-progress { margin-top: 12px; }
+    .target-progress .progress-label { margin-bottom: 5px; color: var(--muted); font-size: .8125rem; }
+
+    .summary { position: sticky; top: 16px; }
+    .summary .section-title { margin-bottom: 9px; }
+    .breakdown-line { align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; }
+    .breakdown-line + .breakdown-line { border-top: 1px solid var(--line); }
+    .breakdown-line dt { font-weight: 650; font-size: .9375rem; }
+    .breakdown-line .detail { display: block; margin-top: 1px; color: var(--muted); font-weight: 400; font-size: .8125rem; }
+    .breakdown-line dd { flex: none; font-weight: 750; }
+    .summary-total {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 12px;
+      margin-top: 9px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #eef0ff;
+      color: #292f91;
+      font-weight: 800;
+    }
+    .summary-total .money { font-size: 1.4rem; }
+    footer { padding: 0 0 24px; color: var(--muted); font-size: .8125rem; }
+
+    dialog {
+      width: min(400px, calc(100% - 30px));
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: #181e34;
+      box-shadow: 0 18px 60px #181e3438;
+    }
+    dialog::backdrop { background: #181e3480; }
+    dialog p { margin-top: 7px; }
+    .dialog-actions { justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .image-dialog { width: min(535px, calc(100% - 30px)); }
+    .image-preview {
+      max-height: 62vh;
+      overflow: auto;
+      margin-top: 12px;
+      border-radius: 12px;
+      background: #fff5f2;
+    }
+    .image-preview img { display: block; width: 100%; height: auto; }
+    .image-download { display: inline-grid; place-items: center; text-decoration: none; }
+
+    @media (max-width: 850px) {
+      .targets { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 690px) {
+      .wrap { width: calc(100% - 28px); }
+      main { padding-top: 17px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 15px; margin-top: 19px; }
+      .summary { position: static; }
+      .targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 510px) {
+      .topbar-inner { flex-wrap: wrap; gap: 7px; padding-block: 9px; }
+      .tools { gap: 8px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .hero h1 { margin-bottom: 13px; }
+      .hero-total { padding: 12px 0 0; border-left: 0; border-top: 1px solid #ffffff40; }
+      .hero-total .money { margin-bottom: 4px; }
+      .card, .summary { padding: 15px; }
+      .targets { grid-template-columns: 1fr; }
+      .score-grid, .skill-grid { gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">99￥</span>年度成长记录</div>
+      <div class="tools">
+        <span id="save-status" class="save-status">本机自动保存</span>
+        <button id="export-image" class="button button-accent" type="button">导出图片</button>
+        <button id="clear-record" class="button" type="button">清空记录</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">99 奖学金结算</h1>
+        <form id="year-form" class="year-form">
+          <label for="record-year">结算年度</label>
+          <input id="record-year" type="text" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" autocomplete="off" required title="请输入四位年份，例如 2026">
+          <button type="submit" class="button">切换</button>
+        </form>
+        <div class="hero-progress">
+          <div class="progress-label">
+            <span id="category-label">已获奖励项目</span>
+            <strong id="category-count">0 / 5</strong>
+          </div>
+          <progress id="category-progress" max="5" value="0" aria-labelledby="category-label"></progress>
+        </div>
+      </div>
+      <div class="hero-total">
+        <p id="year-amount-label">当前应发奖学金</p>
+        <p id="hero-amount" class="money" aria-live="polite" aria-atomic="true">¥0</p>
+        <p class="muted">计入长期储蓄计划本金</p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="records" aria-labelledby="records-title">
+        <h2 id="records-title" class="section-title">完成情况</h2>
+
+        <section class="card" aria-labelledby="scores-title">
+          <div class="card-heading">
+            <h3 id="scores-title">期末学习成绩</h3>
+            <span class="pill" id="scores-amount">¥0</span>
+          </div>
+          <p class="help">每科 90 分起奖 ¥100，满分奖 ¥200。</p>
+          <div class="form-area">
+            <div class="score-grid entry-labels" aria-hidden="true">
+              <span>科目</span><span>分数</span><span>奖励</span>
+            </div>
+            <div class="entry-list" id="score-list"></div>
+            <p class="field-error">分数应在 0 到 100 之间。</p>
+            <div class="entry-actions">
+              <button id="add-score" type="button" class="button button-accent">＋ 添加科目</button>
+              <span id="score-count" class="help">0 科已录入 · 0 科获奖</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="votes-title">
+          <div class="card-heading">
+            <h3 id="votes-title">家庭综合评分</h3>
+            <span class="pill" id="votes-amount">待投票</span>
+          </div>
+          <p class="help" id="vote-help">A 非常满意 · B 满意 · C 需要改进</p>
+          <div class="form-area">
+            <div id="votes" class="votes"></div>
+            <p class="help" id="votes-count">已投 0 / 5 票</p>
+            <p class="help">5A 奖 ¥200 · 4A 1B 奖 ¥100 · 3A 2B 奖 ¥50 · 其他完整投票奖 ¥30</p>
+          </div>
+        </section>
+
+        <div class="targets">
+          <section class="card" aria-labelledby="steps-title">
+            <div class="card-heading">
+              <h3 id="steps-title">体育运动</h3>
+              <span class="pill" id="steps-amount">¥0</span>
+            </div>
+            <p class="help">有效步数累计满 30 万步奖 ¥100。</p>
+            <div class="form-area">
+              <label class="field-label" for="steps">舅舅确认的步数</label>
+              <div class="target-input">
+                <input id="steps" type="number" min="0" max="9007199254740991" step="1" inputmode="numeric" placeholder="0" aria-describedby="steps-help">
+                <span aria-hidden="true">步</span>
+              </div>
+              <p class="field-error">请填写有效步数，使用非负整数。</p>
+              <div class="target-progress">
+                <div class="progress-label"><span id="steps-progress-label">达标进度</span><strong id="steps-progress-text">0 / 300,000</strong></div>
+                <progress id="steps-progress" max="300000" value="0" aria-labelledby="steps-title steps-progress-label"></progress>
+              </div>
+              <p class="help" id="steps-help">凭截图确认周末或法定节假日的主动运动步数，单次至少 20 分钟，通勤步数除外。</p>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="books-title">
+            <div class="card-heading">
+              <h3 id="books-title">课外阅读</h3>
+              <span class="pill" id="books-amount">¥0</span>
+            </div>
+            <p class="help">完整阅读满 5 本课外书奖 ¥100。</p>
+            <div class="form-area">
+              <label class="field-label" for="books">已确认的课外书数量</label>
+              <div class="target-input">
+                <input id="books" type="number" min="0" max="9007199254740991" step="1" inputmode="numeric" placeholder="0" aria-describedby="books-help">
+                <span aria-hidden="true">本</span>
+              </div>
+              <p class="field-error">请填写有效本数，使用非负整数。</p>
+              <div class="target-progress">
+                <div class="progress-label"><span id="books-progress-label">达标进度</span><strong id="books-progress-text">0 / 5</strong></div>
+                <progress id="books-progress" max="5" value="0" aria-labelledby="books-title books-progress-label"></progress>
+              </div>
+              <p class="help" id="books-help">向舅舅讲 2–3 分钟主要内容，或发送读书照片和读后感。</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="skills-title">
+          <div class="card-heading">
+            <h3 id="skills-title">技能学习</h3>
+            <span class="pill" id="skills-amount">¥0</span>
+          </div>
+          <p class="help">每成功掌握并展示一种新技能，奖励 ¥100。</p>
+          <div class="form-area">
+            <p id="pending-skills" class="help supplement-skills" hidden>
+              <span id="pending-skill-count"></span>
+              <button id="add-original-skill" type="button" class="button">补录名称</button>
+            </p>
+            <div class="skill-grid entry-labels" aria-hidden="true">
+              <span>已确认的技能名称</span><span>奖励</span>
+            </div>
+            <div class="entry-list" id="skill-list"></div>
+            <div class="entry-actions">
+              <button id="add-skill" type="button" class="button button-accent">＋ 添加技能</button>
+              <span id="skill-count" class="help">已确认 0 种</span>
+            </div>
+            <p class="help" id="skills-help">拍照或录视频记录学习过程和成果，发送给舅舅确认。</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="section-title">金额明细</h2>
+        <dl>
+          <div class="breakdown-line">
+            <dt>期末学习成绩 <span class="detail" id="summary-scores-detail">待录入成绩</span></dt>
+            <dd class="money" id="summary-scores-amount">¥0</dd>
+          </div>
+          <div class="breakdown-line">
+            <dt>家庭综合评分 <span class="detail" id="summary-votes-detail">已投 0 / 5 票</span></dt>
+            <dd class="money" id="summary-votes-amount">¥0</dd>
+          </div>
+          <div class="breakdown-line">
+            <dt>体育运动 <span class="detail" id="summary-steps-detail">0 / 300,000 步</span></dt>
+            <dd class="money" id="summary-steps-amount">¥0</dd>
+          </div>
+          <div class="breakdown-line">
+            <dt>课外阅读 <span class="detail" id="summary-books-detail">0 / 5 本</span></dt>
+            <dd class="money" id="summary-books-amount">¥0</dd>
+          </div>
+          <div class="breakdown-line">
+            <dt>技能学习 <span class="detail" id="summary-skills-detail">已确认 0 种</span></dt>
+            <dd class="money" id="summary-skills-amount">¥0</dd>
+          </div>
+        </dl>
+        <div class="summary-total"><span>应发合计</span><strong class="money" id="summary-amount">¥0</strong></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="wrap">计奖依据《992奖学金.md》</footer>
+
+  <template id="score-row">
+    <div class="score-grid">
+      <input class="subject-name" type="text" placeholder="如语文" autocomplete="off">
+      <input class="subject-score" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="0–100">
+      <span class="entry-result">—</span>
+      <button type="button" class="button remove-entry">删除</button>
+    </div>
+  </template>
+
+  <template id="skill-row">
+    <div class="skill-grid">
+      <input class="skill-name" type="text" placeholder="如游泳" autocomplete="off">
+      <span class="entry-result">—</span>
+      <button type="button" class="button remove-entry">删除</button>
+    </div>
+  </template>
+
+  <dialog id="clear-dialog" aria-labelledby="clear-title">
+    <form method="dialog">
+      <h2 id="clear-title" class="section-title">清空本期记录？</h2>
+      <p class="muted">成绩、投票和年度记录都会被清空。</p>
+      <div class="dialog-actions">
+        <button class="button" value="cancel" autofocus>取消</button>
+        <button class="button button-danger" value="clear">确认清空</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title">
+    <h2 id="image-title" class="section-title">奖学金图片预览</h2>
+    <div class="image-preview">
+      <img id="award-image" alt="当前应发奖学金及五类奖励明细">
+    </div>
+    <div class="dialog-actions">
+      <form method="dialog"><button type="submit" class="button">关闭</button></form>
+      <a id="image-download" class="button button-accent image-download" download>下载 PNG</a>
+    </div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const storageKey = "99-scholarship-record-v1";
+    const yearSettingsKey = storageKey + "-year-settings";
+    const unsavedRecords = new Map();
+    const voters = ["姥爷", "爸爸", "妈妈", "舅舅", "李芯莹（自评）"];
+    const grades = ["A", "B", "C"];
+    const stepsGoal = 300000;
+    const booksGoal = 5;
+    const numberFormat = new Intl.NumberFormat("zh-CN");
+    const byId = (id) => document.getElementById(id);
+    const formatNumber = (value) => numberFormat.format(value);
+    const money = (value) => "¥" + formatNumber(value);
+    const blankSubject = () => ({ name: "", score: "" });
+    const blankSkill = (previouslyCounted = false) => ({ name: "", previouslyCounted });
+    const blankRecord = () => ({
+      subjects: [blankSubject()],
+      votes: voters.map(() => ""),
+      steps: "",
+      books: "",
+      skills: [blankSkill()],
+      unnamedSkills: 0
+    });
+
+    function safeField(value) {
+      return typeof value === "string" ? value : "";
+    }
+
+    function validYear(year) {
+      return typeof year === "string" && /^[1-9][0-9]{3}$/.test(year);
+    }
+
+    function restoreYearSettings() {
+      const currentYear = String(new Date().getFullYear());
+      try {
+        const saved = JSON.parse(localStorage.getItem(yearSettingsKey));
+        if (validYear(saved?.originalYear)) {
+          return {
+            originalYear: saved.originalYear,
+            activeYear: validYear(saved.activeYear) ? saved.activeYear : saved.originalYear
+          };
+        }
+      } catch {
+        // Start with the device's current year if the stored settings are unavailable.
+      }
+      return { originalYear: currentYear, activeYear: currentYear };
+    }
+
+    function saveYearSettings() {
+      try {
+        localStorage.setItem(yearSettingsKey, JSON.stringify(yearSettings));
+      } catch {
+        byId("save-status").textContent = "本机保存不可用";
+      }
+    }
+
+    function recordStorageKey() {
+      // Keep the original record under its existing key, tied to the first year used.
+      const { originalYear, activeYear } = yearSettings;
+      return activeYear === originalYear ? storageKey : storageKey + ":" + activeYear;
+    }
+
+    function restoreRecord() {
+      if (unsavedRecords.has(yearSettings.activeYear)) return unsavedRecords.get(yearSettings.activeYear);
+      try {
+        const saved = JSON.parse(localStorage.getItem(recordStorageKey()));
+        if (!saved || typeof saved !== "object") return blankRecord();
+
+        const subjects = Array.isArray(saved.subjects) ? saved.subjects.map((subject) => ({
+          name: safeField(subject?.name),
+          score: safeField(subject?.score)
+        })) : [];
+        const hasSkillDetails = Array.isArray(saved.skills);
+        const skills = hasSkillDetails ? saved.skills.map((skill) => ({
+          name: safeField(skill?.name),
+          previouslyCounted: skill?.previouslyCounted === true
+        })) : [];
+        let unnamedSkills = hasSkillDetails && typeof saved.unnamedSkills === "number"
+          ? validCount(saved.unnamedSkills)
+          : validCount(safeField(saved.skills));
+        if (!hasSkillDetails && unnamedSkills > 0) {
+          skills.push(blankSkill(true));
+          unnamedSkills--;
+        }
+        return {
+          subjects: subjects.length ? subjects : [blankSubject()],
+          votes: voters.map((_, index) => {
+            const vote = saved.votes?.[index];
+            return grades.includes(vote) ? vote : "";
+          }),
+          steps: safeField(saved.steps),
+          books: safeField(saved.books),
+          skills: skills.length ? skills : [blankSkill()],
+          unnamedSkills
+        };
+      } catch {
+        return blankRecord();
+      }
+    }
+
+    function saveRecord() {
+      try {
+        localStorage.setItem(recordStorageKey(), JSON.stringify(record));
+        unsavedRecords.delete(yearSettings.activeYear);
+        byId("save-status").textContent = "已保存在本机";
+      } catch {
+        unsavedRecords.set(yearSettings.activeYear, record);
+        byId("save-status").textContent = "本机保存不可用";
+      }
+    }
+
+    function validScore(value) {
+      const score = Number(value);
+      return value.trim() !== "" && Number.isFinite(score) && score >= 0 && score <= 100;
+    }
+
+    function scoreReward(value) {
+      if (!validScore(value)) return 0;
+      const score = Number(value);
+      if (score === 100) return 200;
+      return score >= 90 ? 100 : 0;
+    }
+
+    function familyReward({ A, B, C }) {
+      if (A + B + C !== voters.length) return 0;
+      if (A === 5) return 200;
+      if (A === 4 && B === 1) return 100;
+      if (A === 3 && B === 2) return 50;
+      return 30;
+    }
+
+    function validCount(value) {
+      const count = Number(value);
+      return Number.isSafeInteger(count) && count >= 0 ? count : 0;
+    }
+
+    function setAmount(key, amount, label = money(amount)) {
+      const badge = byId(key + "-amount");
+      badge.textContent = label;
+      badge.dataset.earned = amount > 0;
+      byId("summary-" + key + "-amount").textContent = money(amount);
+    }
+
+    function setDetail(key, detail) {
+      byId("summary-" + key + "-detail").textContent = detail;
+    }
+
+    function updateTarget(key, count, goal, unit) {
+      const progressText = formatNumber(count) + " / " + formatNumber(goal);
+      byId(key + "-progress").value = Math.min(count, goal);
+      byId(key + "-progress-text").textContent = progressText;
+      setDetail(key, count >= goal ? "已达标 · " + formatNumber(count) + " " + unit : progressText + " " + unit);
+    }
+
+    function renderSkillRewards() {
+      let count = BigInt(record.unnamedSkills);
+      const countedNames = new Set();
+      for (const [index, skill] of record.skills.entries()) {
+        const name = skill.name.trim();
+        const duplicate = name !== "" && countedNames.has(name);
+        const earnsReward = !duplicate && (name !== "" || skill.previouslyCounted);
+        if (name) countedNames.add(name);
+        if (earnsReward) count += 1n;
+
+        const result = skillList.children[index].querySelector(".entry-result");
+        result.textContent = duplicate ? "同名" : earnsReward ? money(100) : "—";
+        result.dataset.earned = earnsReward;
+      }
+      const detail = "已确认 " + formatNumber(count) + " 种";
+      byId("skill-count").textContent = detail;
+      setDetail("skills", detail);
+      byId("pending-skills").hidden = record.unnamedSkills === 0;
+      byId("pending-skill-count").textContent = "旧记录中有 " + formatNumber(record.unnamedSkills) + " 种已计奖，待补名称。";
+      return count * 100n;
+    }
+
+    function renderTotals() {
+      let scoreAmount = 0;
+      let scored = 0;
+      let fullMarks = 0;
+      let standardAwards = 0;
+      for (const [index, subject] of record.subjects.entries()) {
+        const amount = scoreReward(subject.score);
+        const result = scoreList.children[index].querySelector(".entry-result");
+        const hasScore = validScore(subject.score);
+        result.textContent = hasScore ? money(amount) : "—";
+        result.dataset.earned = amount > 0;
+        scoreAmount += amount;
+        scored += Number(hasScore);
+        fullMarks += Number(amount === 200);
+        standardAwards += Number(amount === 100);
+      }
+      const scoreDetail = scored + " 科已录入 · " + (fullMarks + standardAwards) + " 科获奖";
+      byId("score-count").textContent = scoreDetail;
+      setDetail("scores", scored ? fullMarks + " 科满分 · " + standardAwards + " 科达 90 分档" : "待录入成绩");
+
+      const voteCounts = { A: 0, B: 0, C: 0 };
+      for (const vote of record.votes) {
+        if (vote) voteCounts[vote]++;
+      }
+      const voted = voteCounts.A + voteCounts.B + voteCounts.C;
+      const voteDetail = "已投 " + voted + " / " + voters.length + " 票";
+      const voteBreakdown = grades.map((grade) => grade + " " + voteCounts[grade]).join(" · ");
+      const voteAmount = familyReward(voteCounts);
+      byId("votes-count").textContent = voted ? voteDetail + " · " + voteBreakdown : voteDetail;
+      setDetail("votes", voteAmount ? voteBreakdown : voteDetail);
+
+      const steps = validCount(record.steps);
+      const books = validCount(record.books);
+      const stepsAmount = steps >= stepsGoal ? 100 : 0;
+      const booksAmount = books >= booksGoal ? 100 : 0;
+      const skillsAmount = renderSkillRewards();
+      updateTarget("steps", steps, stepsGoal, "步");
+      updateTarget("books", books, booksGoal, "本");
+
+      setAmount("scores", scoreAmount);
+      setAmount("votes", voteAmount, voteAmount ? money(voteAmount) : "待投票");
+      setAmount("steps", stepsAmount);
+      setAmount("books", booksAmount);
+      setAmount("skills", skillsAmount);
+
+      const amounts = [scoreAmount, voteAmount, stepsAmount, booksAmount, skillsAmount];
+      const earned = amounts.filter((amount) => amount > 0).length;
+      const total = amounts.reduce((sum, amount) => sum + BigInt(amount), 0n);
+      byId("category-count").textContent = earned + " / " + amounts.length;
+      byId("category-progress").value = earned;
+      byId("hero-amount").textContent = money(total);
+      byId("summary-amount").textContent = money(total);
+    }
+
+    const posterStar = "M12 1.5 Q13 1.5 13.8 3.4 L16 8 L21 8.7 Q24 9.1 22 11.4 L18 15 L19 20.5 Q19.5 23 17.2 22 L12 19.3 L6.8 22 Q4.5 23 5 20.5 L6 15 L2 11.4 Q0 9.1 3 8.7 L8 8 L10.2 3.4 Q11 1.5 12 1.5 Z";
+    const posterHeart = "M12 21 C10 20 2 14 2 8.5 C2 3.6 8 1.8 12 6 C16 1.8 22 3.6 22 8.5 C22 14 14 20 12 21 Z";
+    const posterSparkle = "M12 1 Q14 10 23 12 Q14 14 12 23 Q10 14 1 12 Q10 10 12 1 Z";
+    const posterRows = [
+      { key: "scores", tint: "#fff3d9", badge: "#ffe09c", ink: "#845420", icon: posterStar },
+      { key: "votes", tint: "#ffedf3", badge: "#ffcada", ink: "#9d4566", icon: posterHeart },
+      { key: "steps", tint: "#eaf8f0", badge: "#c7ead7", ink: "#367457", icon: "M14 1 L4 14 H10 L9 23 L20 10 H14 Z" },
+      { key: "books", tint: "#edf4ff", badge: "#d4e4ff", ink: "#4d64a4", icon: "M2 4 Q7 3 11 6 V21 Q7 18 2 19 Z M22 4 Q17 3 13 6 V21 Q17 18 22 19 Z" },
+      { key: "skills", tint: "#f3ecfd", badge: "#e2d0ff", ink: "#724d9b", icon: posterSparkle }
+    ];
+    const posterFont = '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif';
+
+    function posterBox(context, x, y, width, height, radius, color) {
+      context.beginPath();
+      context.roundRect(x, y, width, height, radius);
+      context.fillStyle = color;
+      context.fill();
+    }
+
+    function posterText(context, text, x, y, size, color, { weight = 500, align = "left", width = 630 } = {}) {
+      context.font = weight + " " + size + "px " + posterFont;
+      context.fillStyle = color;
+      context.textAlign = align;
+      context.textBaseline = "top";
+      context.fillText(text, x, y, width);
+    }
+
+    function posterIcon(context, path, x, y, size, color) {
+      context.save();
+      context.translate(x, y);
+      context.scale(size / 24, size / 24);
+      context.fillStyle = color;
+      context.fill(new Path2D(path));
+      context.restore();
+    }
+
+    function posterOval(context, x, y, horizontal, vertical, color) {
+      context.beginPath();
+      context.ellipse(x, y, horizontal, vertical, 0, 0, Math.PI * 2);
+      context.fillStyle = color;
+      context.fill();
+    }
+
+    function drawPosterCoin(context) {
+      context.save();
+      context.translate(548, 160);
+      context.rotate(-0.16);
+      posterOval(context, 3, 10, 64, 64, "#f3a76d");
+      posterOval(context, 0, 0, 66, 66, "#ffc57a");
+      posterOval(context, 0, 0, 57, 57, "#ffdb95");
+      posterOval(context, 0, 0, 49, 49, "#ffe7ab");
+      posterOval(context, -16, -5, 3.6, 5, "#804b47");
+      posterOval(context, 16, -5, 3.6, 5, "#804b47");
+      posterOval(context, -26, 9, 9, 5, "#f9a89f");
+      posterOval(context, 26, 9, 9, 5, "#f9a89f");
+      context.beginPath();
+      context.arc(0, 0, 10, 0.25, Math.PI - 0.25);
+      context.lineWidth = 3;
+      context.lineCap = "round";
+      context.strokeStyle = "#804b47";
+      context.stroke();
+      context.restore();
+      posterIcon(context, posterSparkle, 594, 84, 27, "#ed9cbd");
+      posterIcon(context, posterSparkle, 462, 103, 20, "#bba2e1");
+      posterIcon(context, posterHeart, 605, 208, 24, "#eea1bd");
+      posterOval(context, 477, 212, 4, 4, "#e1a8d2");
+    }
+
+    function wrapPosterText(context, text, width, maxLines) {
+      const lines = [];
+      let line = "";
+      for (const character of text) {
+        if (context.measureText(line + character).width <= width) {
+          line += character;
+          continue;
+        }
+        if (lines.length === maxLines - 1) {
+          while (context.measureText(line + "…").width > width) {
+            line = Array.from(line).slice(0, -1).join("");
+          }
+          lines.push(line + "…");
+          return lines;
+        }
+        lines.push(line);
+        line = character;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function createAwardImage() {
+      const width = 720;
+      const scale = 2;
+      const rowHeight = 76;
+      const rowGap = 10;
+      const rowsTop = 356;
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      const skillNames = [...new Set(record.skills.map(({ name }) => name.trim()).filter(Boolean))];
+      context.font = "500 17px " + posterFont;
+      const skillLines = wrapPosterText(context, skillNames.join("、"), 510, 12);
+      const skillSpace = skillLines.length ? 10 + skillLines.length * 25 : 0;
+      const rowsBottom = rowsTop + rowHeight * posterRows.length + rowGap * (posterRows.length - 1) + skillSpace;
+      const height = rowsBottom + 77;
+
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      context.scale(scale, scale);
+      const background = context.createLinearGradient(0, 0, width, height);
+      background.addColorStop(0, "#fff5f2");
+      background.addColorStop(1, "#f1eafa");
+      context.fillStyle = background;
+      context.fillRect(0, 0, width, height);
+      const hero = context.createLinearGradient(60, 40, 650, 300);
+      hero.addColorStop(0, "#fff1f6");
+      hero.addColorStop(1, "#f3dff5");
+      posterBox(context, 42, 36, 636, 270, 34, "#ffffff");
+      posterBox(context, 48, 42, 624, 258, 29, hero);
+      drawPosterCoin(context);
+      posterText(context, "99 奖学金", 77, 67, 38, "#563353", { weight: 800 });
+      posterText(context, byId("year-amount-label").textContent, 80, 129, 19, "#744665");
+      posterText(context, byId("summary-amount").textContent, 72, 151, 76, "#693658", { weight: 800, width: 388 });
+      const progressTop = 243;
+      const progressHeight = 35;
+      posterBox(context, 77, progressTop, 337, progressHeight, 18, "#fff9fc");
+      const progress = byId("category-progress");
+      const progressLabel = "已获奖励项目  " + byId("category-count").textContent;
+      context.font = "700 15px " + posterFont;
+      context.textAlign = "left";
+      context.textBaseline = "alphabetic";
+      context.fillStyle = "#744665";
+      const { actualBoundingBoxAscent: ascent, actualBoundingBoxDescent: descent } = context.measureText(progressLabel);
+      const textHeight = ascent + descent;
+      const labelBaseline = progressTop + (progressHeight - textHeight) / 2 + ascent;
+      context.fillText(progressLabel, 90, labelBaseline);
+
+      // The star path occupies y=1.5 to y=22.3 in its 24-unit drawing area.
+      const starBounds = { top: 1.5, bottom: 22.3 };
+      const starSize = textHeight * 24 / (starBounds.bottom - starBounds.top);
+      const starTop = labelBaseline + descent - starBounds.bottom * starSize / 24;
+      for (let index = 0; index < progress.max; index++) {
+        posterIcon(context, posterStar, 268 + index * 28 - starSize / 2, starTop, starSize, index < progress.value ? "#d8779d" : "#e7d4e4");
+      }
+      posterText(context, "奖励明细", 54, 319, 23, "#563353", { weight: 750 });
+
+      for (const [index, row] of posterRows.entries()) {
+        const y = rowsTop + index * (rowHeight + rowGap);
+        posterBox(context, 42, y, 636, rowHeight + (row.key === "skills" ? skillSpace : 0), 21, row.tint);
+        posterBox(context, 59, y + 16, 44, 44, 14, row.badge);
+        posterIcon(context, row.icon, 69, y + 26, 24, row.ink);
+        posterText(context, byId(row.key + "-title").textContent, 119, y + 12, 21, "#51374f", { weight: 750 });
+        posterText(context, byId("summary-" + row.key + "-detail").textContent, 119, y + 42, 16, "#66536a", { width: 320 });
+        posterText(context, byId("summary-" + row.key + "-amount").textContent, 650, y + 21, 26, row.ink, { weight: 800, align: "right", width: 230 });
+      }
+      const skillsTop = rowsBottom - skillSpace;
+      skillLines.forEach((line, index) => {
+        posterText(context, line, 119, skillsTop + index * 25, 17, "#66536a", { width: 510 });
+      });
+      posterText(context, "奖学金计入长期储蓄计划本金", 360, rowsBottom + 27, 16, "#6a536c", { align: "center" });
+      return canvas;
+    }
+
+    function openAwardImage() {
+      try {
+        const data = createAwardImage().toDataURL("image/png");
+        if (!data.startsWith("data:image/png;base64,")) throw new Error("PNG export unavailable");
+        byId("award-image").src = data;
+        const download = byId("image-download");
+        download.href = data;
+        download.download = yearSettings.activeYear + "年度-99奖学金结算.png";
+        byId("image-dialog").showModal();
+        byId("award-image").parentElement.scrollTop = 0;
+      } catch {
+        window.alert("图片生成失败，请重试。");
+      }
+    }
+
+    function renderScores() {
+      const template = byId("score-row");
+      scoreList.replaceChildren(...record.subjects.map((subject, index) => {
+        const row = template.content.firstElementChild.cloneNode(true);
+        const name = row.querySelector(".subject-name");
+        const score = row.querySelector(".subject-score");
+        const remove = row.querySelector(".remove-entry");
+        name.value = subject.name;
+        score.value = subject.score;
+        name.setAttribute("aria-label", "第 " + (index + 1) + " 科科目名称");
+        score.setAttribute("aria-label", "第 " + (index + 1) + " 科分数");
+        remove.setAttribute("aria-label", "删除第 " + (index + 1) + " 科");
+        return row;
+      }));
+    }
+
+    function renderVotes() {
+      byId("votes").replaceChildren(...voters.map((voter, index) => {
+        const label = document.createElement("label");
+        const title = document.createElement("span");
+        const select = document.createElement("select");
+        title.className = "field-label";
+        title.textContent = voter;
+        select.dataset.index = index;
+        select.setAttribute("aria-describedby", "vote-help");
+        select.add(new Option("待投", ""));
+        for (const grade of grades) {
+          select.add(new Option(grade, grade));
+        }
+        select.value = record.votes[index];
+        label.append(title, select);
+        return label;
+      }));
+    }
+
+    function renderSkills() {
+      const template = byId("skill-row");
+      skillList.replaceChildren(...record.skills.map((skill, index) => {
+        const row = template.content.firstElementChild.cloneNode(true);
+        const name = row.querySelector(".skill-name");
+        name.value = skill.name;
+        name.placeholder = skill.previouslyCounted ? "补录已确认的技能名称" : "如游泳";
+        name.setAttribute("aria-label", "第 " + (index + 1) + " 项技能名称");
+        row.querySelector(".remove-entry").setAttribute("aria-label", "删除第 " + (index + 1) + " 项技能");
+        return row;
+      }));
+    }
+
+    function renderRecord() {
+      byId("record-year").value = yearSettings.activeYear;
+      byId("year-amount-label").textContent = yearSettings.activeYear + " 年度应发奖学金";
+      renderScores();
+      renderVotes();
+      renderSkills();
+      for (const key of ["steps", "books"]) {
+        byId(key).value = record[key];
+      }
+      renderTotals();
+    }
+
+    function updateRecord() {
+      renderTotals();
+      saveRecord();
+    }
+
+    const yearSettings = restoreYearSettings();
+    let record = restoreRecord();
+    const scoreList = byId("score-list");
+    const skillList = byId("skill-list");
+    const clearDialog = byId("clear-dialog");
+    renderRecord();
+    saveYearSettings();
+
+    byId("year-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nextYear = byId("record-year").value;
+      if (!validYear(nextYear) || nextYear === yearSettings.activeYear) return;
+      yearSettings.activeYear = nextYear;
+      record = restoreRecord();
+      byId("save-status").textContent = unsavedRecords.has(nextYear) ? "本机保存不可用" : "本机自动保存";
+      renderRecord();
+      saveYearSettings();
+    });
+
+    scoreList.addEventListener("input", ({ target }) => {
+      const index = [...scoreList.children].indexOf(target.closest(".score-grid"));
+      const subject = record.subjects[index];
+      if (target.matches(".subject-name")) {
+        subject.name = target.value;
+        saveRecord();
+      } else {
+        subject.score = target.value;
+        updateRecord();
+      }
+    });
+
+    scoreList.addEventListener("click", ({ target }) => {
+      if (!target.matches(".remove-entry")) return;
+      const index = [...scoreList.children].indexOf(target.closest(".score-grid"));
+      record.subjects.splice(index, 1);
+      if (record.subjects.length === 0) record.subjects.push(blankSubject());
+      renderScores();
+      scoreList.children[Math.min(index, record.subjects.length - 1)].querySelector(".subject-name").focus();
+      updateRecord();
+    });
+
+    byId("add-score").addEventListener("click", () => {
+      record.subjects.push(blankSubject());
+      renderScores();
+      scoreList.lastElementChild.querySelector(".subject-name").focus();
+      updateRecord();
+    });
+
+    byId("votes").addEventListener("change", ({ target }) => {
+      record.votes[Number(target.dataset.index)] = target.value;
+      updateRecord();
+    });
+
+    for (const key of ["steps", "books"]) {
+      byId(key).addEventListener("input", ({ target }) => {
+        record[key] = target.value;
+        updateRecord();
+      });
+    }
+
+    skillList.addEventListener("input", ({ target }) => {
+      const index = [...skillList.children].indexOf(target.closest(".skill-grid"));
+      record.skills[index].name = target.value;
+      updateRecord();
+    });
+
+    skillList.addEventListener("click", ({ target }) => {
+      if (!target.matches(".remove-entry")) return;
+      const index = [...skillList.children].indexOf(target.closest(".skill-grid"));
+      record.skills.splice(index, 1);
+      if (record.skills.length === 0) record.skills.push(blankSkill());
+      renderSkills();
+      skillList.children[Math.min(index, record.skills.length - 1)].querySelector(".skill-name").focus();
+      updateRecord();
+    });
+
+    function addSkill(previouslyCounted) {
+      record.skills.push(blankSkill(previouslyCounted));
+      renderSkills();
+      skillList.lastElementChild.querySelector(".skill-name").focus();
+      updateRecord();
+    }
+
+    byId("add-skill").addEventListener("click", () => addSkill(false));
+
+    byId("add-original-skill").addEventListener("click", () => {
+      if (record.unnamedSkills === 0) return;
+      record.unnamedSkills--;
+      addSkill(true);
+    });
+
+    byId("export-image").addEventListener("click", openAwardImage);
+
+    byId("clear-record").addEventListener("click", () => {
+      clearDialog.returnValue = "";
+      byId("clear-title").textContent = "清空 " + yearSettings.activeYear + " 年度记录？";
+      clearDialog.showModal();
+    });
+
+    clearDialog.addEventListener("close", () => {
+      if (clearDialog.returnValue !== "clear") return;
+      record = blankRecord();
+      renderRecord();
+      saveRecord();
+    });
+  </script>
+</body>
+</html>
