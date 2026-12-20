@@ -211,6 +211,20 @@
     .supplement-skills { margin-bottom: 8px; }
     .supplement-skills .button { margin: 4px 0 0 4px; }
     .votes { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+    .brushing-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .brushing-options label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid #cdd5e8;
+      border-radius: 9px;
+      font-size: .9375rem;
+      cursor: pointer;
+    }
+    .brushing-options label:has(:checked) { background: #f1f2ff; border-color: var(--accent); color: var(--accent); }
+    .brushing-options input { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); }
     .field-label { display: block; margin-bottom: 4px; color: #394363; font-size: .875rem; }
     select {
       appearance: none;
@@ -297,6 +311,7 @@
       .card, .summary { padding: 15px; }
       .targets { grid-template-columns: 1fr; }
       .score-grid, .skill-grid { gap: 5px; }
+      .brushing-options label { flex: 1; padding-inline: 5px; white-space: nowrap; }
     }
   </style>
 </head>
@@ -324,9 +339,9 @@
         <div class="hero-progress">
           <div class="progress-label">
             <span id="category-label">已获奖励项目</span>
-            <strong id="category-count">0 / 5</strong>
+            <strong id="category-count">0 / 6</strong>
           </div>
-          <progress id="category-progress" max="5" value="0" aria-labelledby="category-label"></progress>
+          <progress id="category-progress" max="6" value="0" aria-labelledby="category-label"></progress>
         </div>
       </div>
       <div class="hero-total">
@@ -438,6 +453,19 @@
             <p class="help" id="skills-help">拍照或录视频记录学习过程和成果，发送给舅舅确认。</p>
           </div>
         </section>
+
+        <section class="card" aria-labelledby="brushing-title">
+          <div class="card-heading">
+            <h3 id="brushing-title">每天按时刷牙</h3>
+            <span class="pill" id="brushing-amount">¥0</span>
+          </div>
+          <p class="help" id="brushing-help">本年度每天都按时刷牙，奖励 ¥50。没做到计 ¥0。</p>
+          <div class="form-area brushing-options" id="brushing" role="radiogroup" aria-labelledby="brushing-title" aria-describedby="brushing-help">
+            <label><input type="radio" name="brushing" value="yes">做到了</label>
+            <label><input type="radio" name="brushing" value="no">没做到</label>
+            <label><input type="radio" name="brushing" value="" checked>待确认</label>
+          </div>
+        </section>
       </section>
 
       <aside class="summary" aria-labelledby="summary-title">
@@ -463,13 +491,17 @@
             <dt>技能学习 <span class="detail" id="summary-skills-detail">已确认 0 种</span></dt>
             <dd class="money" id="summary-skills-amount">¥0</dd>
           </div>
+          <div class="breakdown-line">
+            <dt>每天按时刷牙 <span class="detail" id="summary-brushing-detail">待确认</span></dt>
+            <dd class="money" id="summary-brushing-amount">¥0</dd>
+          </div>
         </dl>
         <div class="summary-total"><span>应发合计</span><strong class="money" id="summary-amount">¥0</strong></div>
       </aside>
     </div>
   </main>
 
-  <footer class="wrap">计奖依据《99奖学金.md》</footer>
+  <footer class="wrap">计奖依据《992奖学金.md》</footer>
 
   <template id="score-row">
     <div class="score-grid">
@@ -502,7 +534,7 @@
   <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title">
     <h2 id="image-title" class="section-title">奖学金图片预览</h2>
     <div class="image-preview">
-      <img id="award-image" alt="当前应发奖学金及五类奖励明细">
+      <img id="award-image" alt="当前应发奖学金及六类奖励明细">
     </div>
     <div class="dialog-actions">
       <form method="dialog"><button type="submit" class="button">关闭</button></form>
@@ -516,7 +548,7 @@
     const storageKey = "99-scholarship-record-v1";
     const yearSettingsKey = storageKey + "-year-settings";
     const unsavedRecords = new Map();
-    const voters = ["姥爷", "爸爸", "妈妈", "舅舅", "李❤️莹（自评）"];
+    const voters = ["姥爷", "爸爸", "妈妈", "舅舅", "李芯莹（自评）"];
     const grades = ["A", "B", "C"];
     const stepsGoal = 300000;
     const booksGoal = 5;
@@ -532,7 +564,8 @@
       steps: "",
       books: "",
       skills: [blankSkill()],
-      unnamedSkills: 0
+      unnamedSkills: 0,
+      brushing: ""
     });
 
     function safeField(value) {
@@ -604,7 +637,8 @@
           steps: safeField(saved.steps),
           books: safeField(saved.books),
           skills: skills.length ? skills : [blankSkill()],
-          unnamedSkills
+          unnamedSkills,
+          brushing: ["yes", "no"].includes(saved.brushing) ? saved.brushing : ""
         };
       } catch {
         return blankRecord();
@@ -723,6 +757,8 @@
       const stepsAmount = steps >= stepsGoal ? 100 : 0;
       const booksAmount = books >= booksGoal ? 100 : 0;
       const skillsAmount = renderSkillRewards();
+      const brushingAmount = record.brushing === "yes" ? 50 : 0;
+      setDetail("brushing", { yes: "做到了", no: "没做到", "": "待确认" }[record.brushing]);
       updateTarget("steps", steps, stepsGoal, "步");
       updateTarget("books", books, booksGoal, "本");
 
@@ -731,11 +767,13 @@
       setAmount("steps", stepsAmount);
       setAmount("books", booksAmount);
       setAmount("skills", skillsAmount);
+      setAmount("brushing", brushingAmount);
 
-      const amounts = [scoreAmount, voteAmount, stepsAmount, booksAmount, skillsAmount];
+      const amounts = [scoreAmount, voteAmount, stepsAmount, booksAmount, skillsAmount, brushingAmount];
       const earned = amounts.filter((amount) => amount > 0).length;
       const total = amounts.reduce((sum, amount) => sum + BigInt(amount), 0n);
       byId("category-count").textContent = earned + " / " + amounts.length;
+      byId("category-progress").max = amounts.length;
       byId("category-progress").value = earned;
       byId("hero-amount").textContent = money(total);
       byId("summary-amount").textContent = money(total);
@@ -749,7 +787,8 @@
       { key: "votes", tint: "#ffedf3", badge: "#ffcada", ink: "#9d4566", icon: posterHeart },
       { key: "steps", tint: "#eaf8f0", badge: "#c7ead7", ink: "#367457", icon: "M14 1 L4 14 H10 L9 23 L20 10 H14 Z" },
       { key: "books", tint: "#edf4ff", badge: "#d4e4ff", ink: "#4d64a4", icon: "M2 4 Q7 3 11 6 V21 Q7 18 2 19 Z M22 4 Q17 3 13 6 V21 Q17 18 22 19 Z" },
-      { key: "skills", tint: "#f3ecfd", badge: "#e2d0ff", ink: "#724d9b", icon: posterSparkle }
+      { key: "skills", tint: "#f3ecfd", badge: "#e2d0ff", ink: "#724d9b", icon: posterSparkle },
+      { key: "brushing", tint: "#e5f8f8", badge: "#bce9ea", ink: "#287479", icon: "M12 3 Q5 0 3 6 C1 11 5 13 5 17 Q6 23 8 22 C10 21 9 14 12 14 C15 14 14 21 16 22 Q18 23 19 17 C19 13 23 11 21 6 Q19 0 12 3 Z" }
     ];
     const posterFont = '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif';
 
@@ -882,23 +921,26 @@
       const starSize = textHeight * 24 / (starBounds.bottom - starBounds.top);
       const starTop = labelBaseline + descent - starBounds.bottom * starSize / 24;
       for (let index = 0; index < progress.max; index++) {
-        posterIcon(context, posterStar, 268 + index * 28 - starSize / 2, starTop, starSize, index < progress.value ? "#d8779d" : "#e7d4e4");
+        posterIcon(context, posterStar, 261 + index * 25 - starSize / 2, starTop, starSize, index < progress.value ? "#d8779d" : "#e7d4e4");
       }
       posterText(context, "奖励明细", 54, 319, 23, "#563353", { weight: 750 });
 
-      for (const [index, row] of posterRows.entries()) {
-        const y = rowsTop + index * (rowHeight + rowGap);
-        posterBox(context, 42, y, 636, rowHeight + (row.key === "skills" ? skillSpace : 0), 21, row.tint);
+      let y = rowsTop;
+      for (const row of posterRows) {
+        const height = rowHeight + (row.key === "skills" ? skillSpace : 0);
+        posterBox(context, 42, y, 636, height, 21, row.tint);
         posterBox(context, 59, y + 16, 44, 44, 14, row.badge);
         posterIcon(context, row.icon, 69, y + 26, 24, row.ink);
         posterText(context, byId(row.key + "-title").textContent, 119, y + 12, 21, "#51374f", { weight: 750 });
         posterText(context, byId("summary-" + row.key + "-detail").textContent, 119, y + 42, 16, "#66536a", { width: 320 });
         posterText(context, byId("summary-" + row.key + "-amount").textContent, 650, y + 21, 26, row.ink, { weight: 800, align: "right", width: 230 });
+        if (row.key === "skills") {
+          skillLines.forEach((line, index) => {
+            posterText(context, line, 119, y + rowHeight + index * 25, 17, "#66536a", { width: 510 });
+          });
+        }
+        y += height + rowGap;
       }
-      const skillsTop = rowsBottom - skillSpace;
-      skillLines.forEach((line, index) => {
-        posterText(context, line, 119, skillsTop + index * 25, 17, "#66536a", { width: 510 });
-      });
       posterText(context, "奖学金计入长期储蓄计划本金", 360, rowsBottom + 27, 16, "#6a536c", { align: "center" });
       return canvas;
     }
@@ -972,6 +1014,9 @@
       renderScores();
       renderVotes();
       renderSkills();
+      for (const option of document.getElementsByName("brushing")) {
+        option.checked = option.value === record.brushing;
+      }
       for (const key of ["steps", "books"]) {
         byId(key).value = record[key];
       }
@@ -1033,6 +1078,11 @@
 
     byId("votes").addEventListener("change", ({ target }) => {
       record.votes[Number(target.dataset.index)] = target.value;
+      updateRecord();
+    });
+
+    byId("brushing").addEventListener("change", ({ target }) => {
+      record.brushing = target.value;
       updateRecord();
     });
 
