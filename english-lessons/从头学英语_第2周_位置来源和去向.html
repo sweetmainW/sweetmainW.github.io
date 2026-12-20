@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从头学英语 · 第 2 周｜位置、来源和去向</title>
+<style>:root{--ink:#172f39;--muted:#506770;--bg:#f6f6f0;--panel:#fffefa;--line:#dbe3df;--teal:#086956;--pale:#e7f3ea;--warm:#fbf0d6;--serif:"Georgia","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:978px;margin:auto;padding:0 32px 42px}
+p,h1,h2,h3{margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:0;padding:0;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c1802f;outline-offset:3px}
+button:hover{color:var(--teal)}
+button:active{transform:translateY(1px)}
+header,.row,.align,footer,.right{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{height:72px;border-bottom:1px solid #cedbd5}
+.brand{font-size:16px;font-weight:760;letter-spacing:.07em;gap:9px}
+.badge,.eye{font:700 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--teal)}
+.badge{border-left:1px solid #becdc6;padding-left:13px}
+#prog{height:6px;border-radius:4px;background:#dde5de;display:block;width:100px;overflow:hidden}
+#prog i{display:block;background:var(--teal);height:100%;transition:.2s}
+.sub,.right{font-size:14px;color:var(--muted)}
+.hero{display:flex;position:relative;align-items:center;justify-content:space-between;gap:14px;padding:25px 0 23px}
+.hero h1{font-size:clamp(25px,4vw,36px);font-weight:780;line-height:1.32;margin:7px 0 10px;letter-spacing:.01em}
+.hero p{color:var(--muted);max-width:630px}
+.art{width:180px;flex-shrink:0}
+nav{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-bottom:18px}
+nav button{position:relative;border:1px solid #cfdbd4;min-height:68px;padding:10px 5px;border-radius:12px;background:var(--panel);font-weight:650;font-size:15px}
+nav button span{display:block;font:500 13px/1.7 ui-monospace,monospace;color:var(--muted)}
+nav button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+nav button[aria-pressed=true] span{color:#bcdfd8}
+nav button.done:after{content:"✓";position:absolute;right:6px;top:5px;background:var(--teal);color:#fff;font-size:11px;width:17px;height:17px;border-radius:50%}
+nav button.done[aria-pressed=true]:after{color:var(--ink);background:#ceebd8}
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 30px;box-shadow:0 3px 9px #14392f05}
+h2{font-size:24px;line-height:1.4}
+h3{font-size:17px;line-height:1.6}
+.lead{margin:7px 0 16px;font-size:15px;color:var(--muted)}
+.pill,.ghost,.primary{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:6px;min-height:40px;background:transparent;border:1px solid #c9d8cf;font-size:14px;font-weight:600;padding:7px 13px;border-radius:10px}
+.pill[aria-pressed=true],.pill:hover,.ghost:hover{background:var(--pale);border-color:#adcdc0;color:var(--teal)}
+.primary{color:#fff;background:var(--teal);border-color:var(--teal);min-height:44px;padding:9px 18px;font-size:15px}
+.primary:hover{color:white;background:#10584c}
+.tools{gap:7px}
+.sentence{display:flex;align-items:center;gap:15px;padding:17px 0;border-top:1px solid var(--line)}
+.play{background:var(--pale);border-radius:50%;color:var(--teal);display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px}
+.play.playing,.play:hover,.word.playing{background:var(--teal);color:white}
+.english{font:600 24px/1.3 var(--serif);margin-bottom:3px;overflow-wrap:anywhere}
+.meaning{color:var(--muted);font-size:15px}
+.cover .english{font:500 15px/1.8 inherit;color:var(--teal)}
+.cover .english button{font:600 15px/1.9 system-ui;color:var(--teal);border-bottom:1px dashed}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 20px}
+.word{padding:6px 11px;border-radius:9px;background:#f0f3ef;font-size:14px;display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.word b{font-size:16px;font-weight:650}
+.green{color:var(--teal)}
+.hint{border-radius:12px;padding:15px 18px;background:var(--warm);font-size:15px}
+.hint strong{display:block;margin-bottom:3px;color:#7c5319;font-size:14px}
+.block{padding:20px 0 15px}
+details{margin:0;border-top:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:auto;color:var(--teal);font-size:20px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding-top:7px;font-size:15px}
+.reveal{margin-top:10px;color:var(--teal);padding:12px 16px;background:var(--pale);border-radius:10px}
+.reveal b{font-size:18px}
+.reveal button{background:white;min-width:36px;width:36px;height:36px}
+.reveal .align+.align{margin-top:7px}
+.end{margin-top:9px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+label{display:flex;gap:9px;font-size:15px;align-items:center;cursor:pointer;min-height:38px}
+input[type=checkbox]{accent-color:var(--teal);margin:0;width:20px;height:20px}
+.status:not(:empty){padding:11px 12px;border:1px solid #e2c486;border-radius:8px;background:var(--warm);font-size:14px;margin-bottom:15px}
+.info{margin:18px 0;padding:5px 23px;border:1px solid var(--line);border-radius:15px;background:#fcfcf7}
+.info details:first-child{border:0}
+.info p:last-child{padding-bottom:5px}
+.report{padding-top:12px}
+textarea{resize:vertical;width:100%;border:1px solid #bed3cb;border-radius:8px;background:#fff;padding:12px;font-size:15px;margin:8px 0 4px}
+.road{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0 5px}
+.road div{border-left:3px solid #a9c6b8;padding:0 10px}
+.road p{color:var(--muted);padding-top:3px;font-size:14px}
+footer{font-size:13px;color:var(--muted);align-items:start}
+#feedback{font-size:14px;color:var(--teal)}
+@media(max-width:720px){
+main{padding:0 15px 32px}header{height:58px}.badge{font-size:11px;padding-left:8px}.brand{font-size:15px;gap:7px}
+#prog{width:55px}.right{font-size:13px;gap:7px}
+.hero{padding:21px 0 19px;gap:0}.hero p{font-size:14px}.hero .art{width:96px;position:absolute;right:1px;top:8px}
+.hero h1{max-width:calc(100% - 62px);font-size:24px;margin-top:9px}.eye{font-size:11px}
+nav{grid-template-columns:repeat(var(--mob),1fr);gap:6px;margin-bottom:12px}nav button{min-height:58px;font-size:14px;padding:6px 2px}nav button span{font-size:12px}
+.paper{padding:18px 16px;border-radius:16px}.paper>.row:first-child{align-items:flex-start;flex-wrap:wrap;gap:9px}h2{font-size:21px}h3{font-size:16px}
+.tools{gap:6px}.pill,.ghost{min-height:36px;font-size:13px;padding:6px 10px}
+.english{font-size:22px}.sentence{gap:11px;padding:14px 0}.meaning,.lead{font-size:14px}
+.play{min-width:40px;width:40px;height:40px}.info{padding:3px 15px}
+.hint{padding:12px 14px}.hint,.word{font-size:14px}.word b{font-size:15px}.words{gap:6px}.word{padding:5px 8px}
+.end{gap:8px}.primary{font-size:14px;min-height:42px;padding:7px 12px}
+summary{font-size:15px}.road{grid-template-columns:1fr}footer{font-size:12px}
+}
+@media(max-width:420px){.hero .art{width:74px;top:12px}.hero h1{font-size:22px}#prog{display:none}.end label{font-size:14px}.end{gap:7px}.brand svg{width:22px}.badge{letter-spacing:0}.sub{font-size:13px}}
+
+.pace{font-size:14px;margin:-2px 0 16px;color:var(--muted);text-align:center;text-wrap:balance}
+@media(max-width:720px){.pace{font-size:13px;line-height:1.8;margin:0 0 12px}}
+[hidden]{display:none!important}.words{margin-top:12px;margin-bottom:4px}
+.gl{margin-bottom:5px}.gl summary{color:var(--teal);font-size:15px}.sentence{padding:14px 0}
+.try{padding:21px 0;border-bottom:1px solid var(--line)}.try p,.endnote p{font-size:15px;margin:4px 0 10px}
+.options{flex-wrap:wrap;gap:8px}.options button{font:600 18px/1.4 Georgia,serif;padding:8px 18px}
+.options .chosen{background:#bde8d3;border-color:#4e927e;color:#064f3f}.options .missed{background:#fbefd9;border-color:#cca865}
+.result:not(:empty){margin-top:10px;color:#196450;font-size:15px}
+.passage{font-size:16px}.passages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.para{padding:14px 18px 20px;border:1px solid #cddcd5;border-radius:12px;background:#f4f7f2}
+.para h3{color:var(--teal);font-size:15px}.para p{font:500 21px/1.6 Georgia,serif;margin-top:7px}.para .play{width:35px;min-width:35px;height:35px;background:#e1ebe5}
+.para .play:hover,.para .play.playing{color:white;background:#006b58}.check{margin:16px 0 8px}.endnote{padding-top:14px;border-top:1px solid var(--line)}
+.endnote textarea{margin-top:0}.source{margin-top:15px;text-align:center;font-size:13px}
+.day+.day{margin-top:10px}.ready .day+.day{margin-top:0}
+@media (max-width:720px){.passages{grid-template-columns:1fr}.options button{padding:7px 11px;font-size:17px}.para p{font-size:19px}.hero .art{width:80px;top:4px}.hero h1{margin-top:11px}.hero p{margin-top:14px}.hero .eye{font-size:10px;letter-spacing:0}.english{font-size:21px}.badge{font-size:11px}.hero{padding:18px 0 15px}.brand{gap:5px}nav button.done:after{right:3px;top:2px;width:14px;height:14px;font-size:10px}}
+@media (max-width:350px){.hero .art{width:60px;top:18px}.hero h1{font-size:21px}.right{font-size:12px}.brand{font-size:14px}nav button span{font-size:11px}.english{font-size:20px}.tools{flex-wrap:wrap}}
+@media print{.ready .day[hidden]{display:block!important}.meaning[hidden]{display:block!important}.day{break-before:page}.hero,nav,button,.tools,footer,.end,.info,.art,.try{display:none!important}.paper{border:none;box-shadow:none;padding:0}.day:first-child{break-before:auto}body{font-size:13px}.para p,.english{font-size:16px}.sentence,.block,details{padding:6px 0}}
+.hero h1{font-size:clamp(24px,4vw,34px)}
+.english{line-height:1.52;font-weight:500;font-size:25px}
+.english .part{border-radius:6px;transition:background .15s}
+.grouped .part{display:inline-block;line-height:1.45;padding:2px 6px;margin:2px 0;background:#eaf0f2}
+.grouped .pp{color:#075445;background:#d3efdf}
+.grouped .neg{color:#9a4108;background:#ffead0}
+.extra summary{color:#0b6757}
+.test-area{padding-top:15px}.tally{padding:10px 0}.tally span,.back{font-size:14px;color:var(--teal);font-weight:600}
+.examq{padding:0 0 13px;border:0;min-width:0;margin:10px 0 14px;border-bottom:1px solid var(--line)}
+.examq legend{font-weight:650;line-height:1.6;padding:5px 0}
+.testopts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0}
+.examopt{padding:8px 10px;background:#f5f6ef;border:1px solid #e0e6dd;border-radius:10px;font-size:15px;line-height:1.6}
+.examopt:has(input:checked){background:#e1f2ea;border-color:#277e68}
+.examopt input{accent-color:var(--teal);width:17px;height:17px;flex-shrink:0;margin:0}
+.examopt.rightanswer{border-color:#307e68;background:#dff3e8}
+.examopt.wronganswer{border-color:#c37c43;background:#ffefd9}
+.correction{padding:12px 16px;border-radius:10px;background:#eff5f0;margin:10px 0;font-size:15px}
+.correction .mark{color:#076251}.correction p[lang=en]{font:600 18px/1.45 Georgia,serif;padding:4px 0}
+.back{min-height:32px;margin-top:4px;text-decoration:underline;text-underline-offset:4px}
+.actions{margin-bottom:14px}#score:not(:empty){background:#fff2d8;padding:14px;font-weight:600;border-radius:10px;margin:0 0 16px}
+.ready .day>.row:first-child{flex-wrap:wrap;gap:12px}
+@media(max-width:800px){.testopts{grid-template-columns:1fr}.examopt{min-height:43px}.hero h1{font-size:23px}.english{font-size:21px}nav button{font-size:14px}.tools{flex-wrap:wrap}}
+@media(max-width:480px){.hero .art{width:66px;top:8px}.hero h1{font-size:22px}.hero p{margin-top:14px}.pill{font-size:13px;padding:6px 8px}.options button{font-size:16px}.tools{gap:6px}.hero .eye{font-size:11px}nav button{font-size:13px}.ready .day>.row:first-child{display:block}.tools{margin-top:12px}.english{font-size:20px}h2{font-size:20px}.para p{font-size:19px}.hero{padding-top:14px}}
+@media(max-width:350px){.hero .art{display:none}.hero h1{max-width:none}nav button{font-size:12px}.pill{padding:6px;font-size:12px}}
+</style>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTMiIGZpbGw9IiMwODZhNWMiLz48cGF0aCBkPSJNOCAxMnE3LTIgMTMgM3YxOXEtNi01LTEzLTN6bTI4IDBxLTctMi0xMyAzdjE5cTYtNSAxMy0zWiIgZmlsbD0iI2ZmZmRmMCIvPjxwYXRoIGQ9Ik0yOSAxMHYxMmwzLTIgMyAyVjEwWiIgZmlsbD0iI2ZmYmU1MSIvPjxwYXRoIGQ9Im0xMiAxOCA1IDFtLTUgNCA1IDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc4YjZhNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=">
+<style>
+#topbar{background:#fff;border-bottom:1px solid #e3eae8;color:#182f2e;font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#topbar *{box-sizing:border-box}
+#topbar .mast{height:76px;width:min(1100px,92%);display:flex;align-items:center;justify-content:space-between;margin:0 auto;gap:16px}
+#topbar a{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+#topbar .logo-link{font-weight:750;font-size:1.28rem;letter-spacing:.015em;white-space:nowrap;gap:11px}
+#topbar .navlinks{display:flex;gap:30px;align-items:stretch;height:100%}
+#topbar .navlinks a{position:relative;display:flex;justify-content:center;font-weight:500;color:#526766;font-size:.96875rem;padding-inline:4px;gap:8px}
+#topbar .navlinks a[aria-current],#topbar .navlinks a:hover{color:#076a59}
+#topbar .navlinks a[aria-current]{font-weight:650}
+#topbar .navlinks a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;background:#107664;border-radius:5px 5px 0 0;height:3px}
+@media(max-width:680px){#topbar .mast{height:auto;flex-wrap:wrap;gap:10px;padding-top:14px}#topbar .logo-link{font-size:1.14rem}#topbar .logo-link img{width:32px;height:32px}#topbar .navlinks{height:42px;width:100%;gap:0;justify-content:space-between}#topbar .navlinks a{font-size:.9rem;padding-inline:1px;gap:5px}#topbar .navlinks svg{width:16px}}
+header{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 0}
+.booknav,.booknav a,.booknav button{display:flex;align-items:center;gap:8px}
+.booknav{flex-wrap:wrap;gap:16px;font-size:15px}
+.booknav a,.booknav button{color:#086956;text-decoration:none;background:none;border:none;padding:6px 0;font-size:inherit}
+.booknav a:hover,.booknav button:hover{text-decoration:underline;text-underline-offset:4px}
+#star[aria-pressed=true] svg{fill:#086956}
+.paper>.row:first-child,.tools{flex-wrap:wrap}
+@media(max-width:680px){.booknav{gap:14px;font-size:14px}header{gap:5px}header .right{margin-left:auto}}
+@media print{#topbar,header .booknav{display:none}}
+</style>
+</head>
+<body>
+<div id="topbar"></div><script>
+(() => {
+const symbols={
+ home:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+ save:'<path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4-7 4Z"/>',
+ note:'<path d="M11 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-5"/><path d="m16 4 1.7-1.7a2.7 2.7 0 0 1 3.8 3.8L11 16.5l-4 1 1-4Z"/><path d="m15 5 4 4"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ play:'<path d="M6 5c0-1 1-1.8 2.2-1.1L20 11c.8.5.8 1.6 0 2.1L8.2 20c-1.2.7-2.2 0-2.2-1.1Z" fill="currentColor" stroke="none"/>',
+ book:'<path d="M2.5 5c3.7-1.2 6.5-.7 9.5 1.6C15 4.3 18 3.8 21.5 5v14c-3.6-1.4-6.4-1-9.5 1.1-3.2-2.1-6-2.5-9.5-1.1Z"/><path d="M12 7v13"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
+ exam:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="8" y="2" width="8" height="5" rx="1.5" fill="white"/><path d="m9 14 2 2 4-5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
+ download:'<path d="M12 3v12m-4-4 4 4 4-4M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>'
+};
+const icon=(name,size=19)=>'<svg width="'+size+'" height="'+size+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+symbols[name]+'</svg>';
+const byId=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const get=(k,def=null)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}};
+const set=(k,val)=>{try{localStorage.setItem(k,JSON.stringify(val));return true}catch{return false}};
+const getBook=w=>get(w.key,{done:w.lessons.map(()=>false),day:0});
+const href=(w,i)=>'./'+encodeURIComponent(w.filename)+(i==null?'':'?lesson='+(i+1));
+const saved=n=>get('books:saved:'+n,false);
+const toggle=n=>set('books:saved:'+n,!saved(n));
+const navs=[['home','学习首页'],['save','我的收藏'],['note','学习笔记']];
+byId('topbar').innerHTML='<div class="mast"><a class="logo-link" href="../english.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTMiIGZpbGw9IiMwODZhNWMiLz48cGF0aCBkPSJNOCAxMnE3LTIgMTMgM3YxOXEtNi01LTEzLTN6bTI4IDBxLTctMi0xMyAzdjE5cTYtNSAxMy0zWiIgZmlsbD0iI2ZmZmRmMCIvPjxwYXRoIGQ9Ik0yOSAxMHYxMmwzLTIgMyAyVjEwWiIgZmlsbD0iI2ZmYmU1MSIvPjxwYXRoIGQ9Im0xMiAxOCA1IDFtLTUgNCA1IDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc4YjZhNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" alt="" width="38" height="38">从头学英语</a><div class="navlinks" role="navigation" aria-label="主导航">'+navs.map(([n,t])=>'<a href="../english.html'+(n==='home'?'':'#'+n)+'" data-page="'+n+'">'+icon(n,18)+t+'</a>').join('')+'</div></div>';
+function markNav(page){document.querySelectorAll('[data-page]').forEach(x=>{if(x.dataset.page===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+window.studyLib={byId,esc,icon,get,set,getBook,href,saved,toggle,markNav};
+})();
+
+</script>
+<main>
+<header>
+ <div class="booknav"><a href="../english.html#week-2">每周目录</a><button id="star" type="button"></button><a href="./从头学英语_第2周_位置来源和去向.html" download="从头学英语_第2周_位置来源和去向.html" id="grab">下载本周</a></div>
+ <div class="right"><span id="count">7 课阅读练习</span><span id="prog"><i></i></span></div>
+</header>
+<section class="hero">
+ <div><div class="eye">第 2 周　/　7 课　/　每课约 35 分钟</div>
+ <h1>位置、来源和去向</h1>
+ <p id="goal">读懂文件从哪里来，数据写到哪里，消息发给谁。</p></div>
+ <svg class="art" viewBox="0 0 200 132" fill="none" aria-hidden="true"><circle cx="99" cy="65" r="60" fill="#dfecdf"/>
+<g stroke-width="3" stroke="#193d45" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 85 65)"><rect x="37" y="14" width="96" height="104" rx="7" fill="#8ebcac"/><rect x="46" y="8" width="96" height="104" rx="7" fill="#fffefa"/>
+<path d="M61 27h30m-30 44h32M61 85h40M61 96h21" stroke="#80a59a" stroke-width="4"/>
+<path d="m75 38-12 10 12 9m28-19 12 10-12 9m-9-22L84 60" stroke="#076451" stroke-width="4"/></g>
+<path d="m141 90 30 23" stroke-width="12"/><path d="m141 90 30 23" stroke="#efbe64" stroke-width="6"/>
+<circle cx="125" cy="77" r="25" fill="#ffdd93"/><circle cx="125" cy="77" r="19" fill="#fffefa"/><path d="M116 83l7-16 7 16m-10-6h7"/>
+<path d="M164 23v14m-7-7h14m-143 47v10m-5-5h10" stroke="#ca8c28"/></g></svg>
+</section>
+<nav id="days" style="--n:7;--mob:4" aria-label="选择课程"><button type="button" data-day="0"><span>第 1 课</span>in 位置</button><button type="button" data-day="1"><span>第 2 课</span>from 来源</button><button type="button" data-day="2"><span>第 3 课</span>to 去向</button><button type="button" data-day="3"><span>第 4 课</span>起点终点</button><button type="button" data-day="4"><span>第 5 课</span>找主干</button><button type="button" data-day="5"><span>第 6 课</span>读接口</button><button type="button" data-day="6"><span>第 7 课</span>周测</button></nav>
+<p class="pace">5 分钟复习　·　8 分钟认词　·　10 分钟拆句　·　8 分钟阅读　·　4 分钟回顾</p><article id="lesson" aria-label="本课练习"><section class="paper day" id="day0"><div class="row"><h2>文件在哪里？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">先试读第一周的 The file is empty. 换掉 empty 之后，看看 is 后面给出了什么新信息。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The file is in the folder." aria-label="朗读 The file is in the folder."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The file</span> <span class="part">is</span> <span class="part pp">in the folder.</span></div><div class="meaning">文件在这个文件夹里。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The key is in the bag." aria-label="朗读 The key is in the bag."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The key</span> <span class="part">is</span> <span class="part pp">in the bag.</span></div><div class="meaning">钥匙在包里。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The file is not in the folder." aria-label="朗读 The file is not in the folder."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The file</span> <span class="part neg">is not</span> <span class="part pp">in the folder.</span></div><div class="meaning">文件不在这个文件夹里。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="in"><b lang="en">in</b>在……里</button><button type="button" class="word" data-say="folder"><b lang="en">folder</b>文件夹</button><button type="button" class="word" data-say="key"><b lang="en">key</b>钥匙</button><button type="button" class="word" data-say="bag"><b lang="en">bag</b>包</button><button type="button" class="word" data-say="empty"><b lang="en">empty</b>空的</button></div></details><div class="hint"><strong>把 in 和它后面的词一起读</strong><b>The file</b> 说的是文件。<b>in the folder</b> 说明位置。整句翻成「文件在文件夹里」就很自然。第三句多了 <b>not</b>，否定的是文件在这个位置。</div><div class="try"><h3>试一试</h3><p>在 The file is in the folder. 里，哪一整块回答「在哪里」？</p><div class="align options"><button class="ghost" data-choice="0">The file</button><button class="ghost" data-choice="1">is</button><button class="ghost" data-choice="2">in the folder</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">has 是「有」。读 B 段时记一下，哪些东西确实在包里？</p></div><div class="passages"><div class="para"><div class="row"><h3>A　查找文件</h3><button type="button" class="play" data-say="The file is in the folder. The file is not empty." aria-label="朗读 The file is in the folder. The file is not empty."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The file is in the folder. The file is not empty.</p></div><div class="para"><div class="row"><h3>B　出门前</h3><button type="button" class="play" data-say="Mia has a bag. The book is in the bag. The key is not in the bag." aria-label="朗读 Mia has a bag. The book is in the bag. The key is not in the bag."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">Mia has a bag. The book is in the bag. The key is not in the bag.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A 段里，文件放在哪里？里面有内容吗？</summary><div class="reveal"><b lang="en">in the folder / not empty</b><p>文件在文件夹里，里面有内容。第二句中的 not 否定的是 empty。</p></div></details><details><summary>B 段里，书和钥匙分别在哪儿？</summary><div class="reveal"><b lang="en">The book is in the bag. / The key is not in the bag.</b><p>书在包里。只知道钥匙不在包里，没说它到底在哪儿。</p></div></details><details><summary>如果文件不在这个文件夹里，能断定文件不存在吗？</summary><div class="reveal"><b lang="en">not in the folder</b><p>不能。这个短语只排除了一个位置。</p></div></details><details class="extra"><summary>加练　The folder is empty. 和 The file is empty. 分别空在哪里？</summary><div class="reveal">前一句说文件夹是空的，后一句说文件没有内容。先看 is 前面说的是哪样东西。</div></details><div class="endnote"><h3>最后 4 分钟</h3><p>不看译文，挑一句用中文复述。写下你判断的依据。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day1"><div class="row"><h2>读取的是什么，从哪儿读？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">复习一下 in the folder。今天把「文件在文件夹里」换成「从文件中读取内容」，看什么词能告诉你来源。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The app reads a file." aria-label="朗读 The app reads a file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part">reads</span> <span class="part">a file.</span></div><div class="meaning">应用读取一个文件。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The app reads data from a file." aria-label="朗读 The app reads data from a file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part">reads</span> <span class="part">data</span> <span class="part pp">from a file.</span></div><div class="meaning">应用从一个文件中读取数据。</div></div></div><div class="sentence"><button type="button" class="play" data-say="Mia gets a message from Ben." aria-label="朗读 Mia gets a message from Ben."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">Mia</span> <span class="part">gets</span> <span class="part">a message</span> <span class="part pp">from Ben.</span></div><div class="meaning">Mia 收到 Ben 发来的一条消息。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="from"><b lang="en">from</b>从，来自</button><button type="button" class="word" data-say="data"><b lang="en">data</b>数据</button><button type="button" class="word" data-say="reads data"><b lang="en">reads data</b>读取数据</button><button type="button" class="word" data-say="gets"><b lang="en">gets</b>得到，收到</button><button type="button" class="word" data-say="message"><b lang="en">message</b>消息</button></div></details><div class="hint"><strong>找来源时，先认出动作和对象</strong><b>reads data</b> 说明读的是数据，<b>from a file</b> 说明这些数据来自文件。第三句中 Ben 是发消息的人，收到消息的人是 Mia。中文里常把「从哪里」移到动作前面。</div><div class="try"><h3>试一试</h3><p>The app reads data from a file. 这句话里，读取的内容是哪一块？</p><div class="align options"><button class="ghost" data-choice="0">data</button><button class="ghost" data-choice="1">The app</button><button class="ghost" data-choice="2">from a file</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">把第一周学过的 It 和 She 换回具体的人或事物，再找每段里的来源。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　读取方法</h3><button type="button" class="play" data-say="This method reads text from a file. It returns the text. It does not change the file." aria-label="朗读 This method reads text from a file. It returns the text. It does not change the file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">This method reads text from a file. It returns the text. It does not change the file.</p></div><div class="para"><div class="row"><h3>B　一条消息</h3><button type="button" class="play" data-say="Mia gets a message from Ben. She reads the message. The message is not empty." aria-label="朗读 Mia gets a message from Ben. She reads the message. The message is not empty."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">Mia gets a message from Ben. She reads the message. The message is not empty.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A 段中，方法读取什么？从哪儿读？</summary><div class="reveal"><b lang="en">reads text / from a file</b><p>读取文本，来源是一个文件。</p></div></details><details><summary>A 段第三句，谁不会改动什么？</summary><div class="reveal"><b lang="en">It does not change the file.</b><p>It 指方法。方法不会改动文件。</p></div></details><details><summary>B 段中，谁发了消息？谁读了它？</summary><div class="reveal"><b lang="en">from Ben / She reads the message.</b><p>Ben 发来消息，Mia 读了这条消息。</p></div></details><details class="extra"><summary>加练　The app reads data from a file in the folder. 你能找出两条补充信息吗？</summary><div class="reveal">from a file 表示数据来自一个文件，in the folder 进一步说明文件在文件夹里。</div></details><div class="endnote"><h3>最后 4 分钟</h3><p>不看译文，挑一句用中文复述。写下你判断的依据。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day2"><div class="row"><h2>数据写到哪里？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">第一句找来源，第二句找去向。两句中的 data 都是数据，但文件扮演的角色变了。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The app reads data from a file." aria-label="朗读 The app reads data from a file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part">reads</span> <span class="part">data</span> <span class="part pp">from a file.</span></div><div class="meaning">应用从一个文件中读取数据。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The app writes data to a file." aria-label="朗读 The app writes data to a file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part">writes</span> <span class="part">data</span> <span class="part pp">to a file.</span></div><div class="meaning">应用把数据写入一个文件。</div></div></div><div class="sentence"><button type="button" class="play" data-say="Mia sends a message to Ben." aria-label="朗读 Mia sends a message to Ben."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">Mia</span> <span class="part">sends</span> <span class="part">a message</span> <span class="part pp">to Ben.</span></div><div class="meaning">Mia 给 Ben 发了一条消息。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="to"><b lang="en">to</b>到，给</button><button type="button" class="word" data-say="writes"><b lang="en">writes</b>写入</button><button type="button" class="word" data-say="sends"><b lang="en">sends</b>发送</button><button type="button" class="word" data-say="server"><b lang="en">server</b>服务器</button><button type="button" class="word" data-say="reply"><b lang="en">reply</b>回复</button></div></details><div class="hint"><strong>谁做动作，什么被传递，谁接收</strong>读 <b>writes data to a file</b>，先抓住 writes data（写入数据），再看 to a file（写到文件里）。<b>to Ben</b> 表示接收的人。这几句的 to 后面接的是人或事物。</div><div class="try"><h3>试一试</h3><p>The app sends data to the server. 谁接收数据？</p><div class="align options"><button class="ghost" data-choice="0">The app</button><button class="ghost" data-choice="1">the server</button><button class="ghost" data-choice="2">data</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">每看到一个 to 就停一下，想想目标是一个文件、一台服务器，还是一个人。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　上传数据</h3><button type="button" class="play" data-say="The app reads data from a file. It sends the data to the server. It does not write to the file." aria-label="朗读 The app reads data from a file. It sends the data to the server. It does not write to the file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The app reads data from a file. It sends the data to the server. It does not write to the file.</p></div><div class="para"><div class="row"><h3>B　来回两条消息</h3><button type="button" class="play" data-say="Mia sends a message to Ben. Ben sends a reply to Mia." aria-label="朗读 Mia sends a message to Ben. Ben sends a reply to Mia."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">Mia sends a message to Ben. Ben sends a reply to Mia.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A 段里，数据从哪里来，发给谁？</summary><div class="reveal"><b lang="en">from a file / to the server</b><p>应用从文件读取数据，再发给服务器。</p></div></details><details><summary>应用会把数据写回这个文件吗？</summary><div class="reveal"><b lang="en">does not write to the file</b><p>不会。第三句话直接否定了写入文件这个动作。</p></div></details><details><summary>B 段中，谁收到第一条消息，谁收到回复？</summary><div class="reveal"><b lang="en">to Ben / to Mia</b><p>Ben 收到第一条消息，Mia 收到回复。两句的发送者互换了。</p></div></details><details class="extra"><summary>加练　The server sends a reply to the app. 谁回复了谁？</summary><div class="reveal">服务器给应用发回了回复。这次 the server 在句首执行动作，to the app 给出去向。</div></details><div class="endnote"><h3>最后 4 分钟</h3><p>不看译文，挑一句用中文复述。写下你判断的依据。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day3"><div class="row"><h2>一个句子读出两个方向</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">把 reads data from a file 和 writes data to a file 连起来想。今天在一句话里找起点、终点和中间被传递的东西。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The app copies a file from A to B." aria-label="朗读 The app copies a file from A to B."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part">copies</span> <span class="part">a file</span> <span class="part pp">from A</span> <span class="part pp">to B.</span></div><div class="meaning">应用把一个文件从 A 复制到 B。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The app copies a file from B to A." aria-label="朗读 The app copies a file from B to A."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part">copies</span> <span class="part">a file</span> <span class="part pp">from B</span> <span class="part pp">to A.</span></div><div class="meaning">应用把一个文件从 B 复制到 A。</div></div></div><div class="sentence"><button type="button" class="play" data-say="Mia walks from home to school." aria-label="朗读 Mia walks from home to school."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">Mia</span> <span class="part">walks</span> <span class="part pp">from home</span> <span class="part pp">to school.</span></div><div class="meaning">Mia 从家走到学校。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="copies"><b lang="en">copies</b>复制</button><button type="button" class="word" data-say="moves"><b lang="en">moves</b>移动</button><button type="button" class="word" data-say="walks"><b lang="en">walks</b>步行</button><button type="button" class="word" data-say="home"><b lang="en">home</b>家</button><button type="button" class="word" data-say="school"><b lang="en">school</b>学校</button></div></details><div class="hint"><strong>from A to B 可以分开看</strong>前两句的动作都是 <b>copies</b>。只要交换 from 和 to 后面的地点，方向就变了。第三句 <b>walks</b> 后面直接跟路线。有些动作只需要说谁做了什么，不需要再补一个对象。</div><div class="try"><h3>试一试</h3><p>The app moves a file from B to A. 移动的起点是哪里？</p><div class="align options"><button class="ghost" data-choice="0">A</button><button class="ghost" data-choice="1">a file</button><button class="ghost" data-choice="2">B</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">folder A 和 folder B 是两个文件夹。park 是公园。最后一句的 walks home 表示「走回家」。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　复制文件</h3><button type="button" class="play" data-say="The app copies a file from folder B to folder A. It does not change the file in folder B." aria-label="朗读 The app copies a file from folder B to folder A. It does not change the file in folder B."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The app copies a file from folder B to folder A. It does not change the file in folder B.</p></div><div class="para"><div class="row"><h3>B　上学和回家</h3><button type="button" class="play" data-say="Mia walks from home to school. Ben walks from school to the park. Mia walks home from school." aria-label="朗读 Mia walks from home to school. Ben walks from school to the park. Mia walks home from school."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">Mia walks from home to school. Ben walks from school to the park. Mia walks home from school.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A 段中，原文件在哪儿？副本放在哪儿？</summary><div class="reveal"><b lang="en">from folder B to folder A</b><p>原文件在 B，副本放在 A。</p></div></details><details><summary>文中明确说哪个文件没有被修改？</summary><div class="reveal"><b lang="en">does not change the file in folder B</b><p>B 文件夹里的原文件。读到 not 之后还要继续找它影响的对象。</p></div></details><details><summary>B 段最后，Ben 和 Mia 分别从学校走到哪里？</summary><div class="reveal"><b lang="en">to the park / walks home from school</b><p>Ben 去公园，Mia 回家。walks home 直接表示走回家，home 前面通常不加 to。</p></div></details><details class="extra"><summary>加练　The app copies data from A to B. It does not copy data from B to A. 两句矛盾吗？</summary><div class="reveal">不矛盾。第一句说会从 A 复制到 B，第二句说不会从 B 复制到 A。</div></details><div class="endnote"><h3>最后 4 分钟</h3><p>不看译文，挑一句用中文复述。写下你判断的依据。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day4"><div class="row"><h2>到底是文件空，还是文件夹空？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">今天把 in the folder 移到句子中间。先找 is，看它前面整块说的是哪样东西。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The file is in the folder." aria-label="朗读 The file is in the folder."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The file</span> <span class="part">is</span> <span class="part pp">in the folder.</span></div><div class="meaning">文件在这个文件夹里。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The file in the folder is empty." aria-label="朗读 The file in the folder is empty."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The file</span> <span class="part pp">in the folder</span> <span class="part">is</span> <span class="part">empty.</span></div><div class="meaning">这个文件夹里的文件是空的。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The message from Ben is not empty." aria-label="朗读 The message from Ben is not empty."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The message</span> <span class="part pp">from Ben</span> <span class="part neg">is not</span> <span class="part">empty.</span></div><div class="meaning">Ben 发来的消息有内容。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="the file in the folder"><b lang="en">the file in the folder</b>文件夹里的文件</button><button type="button" class="word" data-say="the message from Ben"><b lang="en">the message from Ben</b>Ben 发来的消息</button><button type="button" class="word" data-say="request"><b lang="en">request</b>请求</button><button type="button" class="word" data-say="client"><b lang="en">client</b>客户端</button><button type="button" class="word" data-say="new"><b lang="en">new</b>新的</button></div></details><div class="hint"><strong>用手暂时盖住中间一块</strong>第二句盖住 <b>in the folder</b>，就能看到 The file is empty. 放回去，它说明「哪个文件」。英文把这段说明放在 file 后面，中文读成「文件夹里的文件」。第一句的 in the folder 则直接回答文件在哪儿，盖住它就只剩 The file is，意思还没说完。</div><div class="try"><h3>试一试</h3><p>The request from the client is empty. 这里空的是什么？</p><div class="align options"><button class="ghost" data-choice="0">The request</button><button class="ghost" data-choice="1">the client</button><button class="ghost" data-choice="2">the server</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">box 是盒子。把两个请求、两本书分别定位好，再去读每段的最后一句。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　两个请求</h3><button type="button" class="play" data-say="The request from client A is empty. The request from client B is not empty. The server saves the request from client B." aria-label="朗读 The request from client A is empty. The request from client B is not empty. The server saves the request from client B."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The request from client A is empty. The request from client B is not empty. The server saves the request from client B.</p></div><div class="para"><div class="row"><h3>B　两本书</h3><button type="button" class="play" data-say="The book in the bag is new. The book in the box is not new. Mia reads the book in the box." aria-label="朗读 The book in the bag is new. The book in the box is not new. Mia reads the book in the box."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The book in the bag is new. The book in the box is not new. Mia reads the book in the box.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A 段中，来自哪个客户端的请求是空的？</summary><div class="reveal"><b lang="en">The request from client A is empty.</b><p>来自 A 的请求是空的。empty 描述 request。</p></div></details><details><summary>服务器保存了哪个请求？能断定另一个没保存吗？</summary><div class="reveal"><b lang="en">saves the request from client B</b><p>明确保存了来自 B 的请求。文中没有交代是否也保存了 A 的请求。</p></div></details><details><summary>Mia 读的是哪本书？它是新书吗？</summary><div class="reveal"><b lang="en">the book in the box / not new</b><p>她读的是盒子里的书。第二句告诉我们这本书并非新书。</p></div></details><details class="extra"><summary>加练　The file in folder A is empty. The file in folder B is missing. 这两种情况有何不同？</summary><div class="reveal">A 里的文件存在，但没有内容。B 里应有的那个文件找不到了。empty 和 missing 各自描述不同的状态。</div></details><div class="endnote"><h3>最后 4 分钟</h3><p>不看译文，挑一句用中文复述。写下你判断的依据。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day5"><div class="row"><h2>读一段请求和响应说明</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">把 client 想成调用接口的一方，把 server 想成处理请求的一方。先读原文，再按句子判断每一次传递的方向。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The client sends a request to the server." aria-label="朗读 The client sends a request to the server."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The client</span> <span class="part">sends</span> <span class="part">a request</span> <span class="part pp">to the server.</span></div><div class="meaning">客户端向服务器发送请求。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The server reads a name from the request." aria-label="朗读 The server reads a name from the request."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The server</span> <span class="part">reads</span> <span class="part">a name</span> <span class="part pp">from the request.</span></div><div class="meaning">服务器从请求中读取一个名字。</div></div></div><div class="sentence"><button type="button" class="play" data-say="It sends a response to the client." aria-label="朗读 It sends a response to the client."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">It</span> <span class="part">sends</span> <span class="part">a response</span> <span class="part pp">to the client.</span></div><div class="meaning">它向客户端发送响应。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="response"><b lang="en">response</b>响应</button><button type="button" class="word" data-say="name"><b lang="en">name</b>名字</button><button type="button" class="word" data-say="contains"><b lang="en">contains</b>包含</button><button type="button" class="word" data-say="a copy"><b lang="en">a copy</b>一份副本</button><button type="button" class="word" data-say="photo"><b lang="en">photo</b>照片</button></div></details><div class="hint"><strong>下一句的主语可能变了</strong>第一句发出请求的是 <b>The client</b>。第二句换成 <b>The server</b>。第三句的 It 接着指服务器，把它换成 The server 再读一遍。读到 <b>from the request</b>，要分清数据来自请求，执行读取的却是服务器。</div><div class="try"><h3>试一试</h3><p>The server sends a response to the client. 谁发出响应？</p><div class="align options"><button class="ghost" data-choice="0">the client</button><button class="ghost" data-choice="1">The server</button><button class="ghost" data-choice="2">a response</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">先用中文复述每一段，再回原文确认哪些动作发生了，哪些没有发生。Sam 和 Kim 都是人名。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　接口说明</h3><button type="button" class="play" data-say="The server reads a name from the request. It sends a response to the client. The response contains the name. The server does not save the name to a file." aria-label="朗读 The server reads a name from the request. It sends a response to the client. The response contains the name. The server does not save the name to a file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The server reads a name from the request. It sends a response to the client. The response contains the name. The server does not save the name to a file.</p></div><div class="para"><div class="row"><h3>B　一张照片</h3><button type="button" class="play" data-say="Mia gets a photo from Ben. She saves a copy in a folder. She sends the photo to Sam. She does not send it to Kim." aria-label="朗读 Mia gets a photo from Ben. She saves a copy in a folder. She sends the photo to Sam. She does not send it to Kim."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">Mia gets a photo from Ben. She saves a copy in a folder. She sends the photo to Sam. She does not send it to Kim.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A 段中，名字从哪里读出来？响应里有什么？</summary><div class="reveal"><b lang="en">from the request / contains the name</b><p>名字来自请求。响应中包含这个名字。</p></div></details><details><summary>服务器发出了什么？它没有做什么？</summary><div class="reveal"><b lang="en">sends a response / does not save the name to a file</b><p>服务器发送了响应，没有把名字存到文件中。文中没有交代其他存储方式。</p></div></details><details><summary>B 段中，照片来自谁？Mia 发给谁，又没发给谁？</summary><div class="reveal"><b lang="en">from Ben / to Sam / not send it to Kim</b><p>Ben 发给 Mia，Mia 发给 Sam，没发给 Kim。末句的小写 it 指照片。</p></div></details><details class="extra"><summary>加练　The server sends a response to the client. It does not contain a name. 这里的 It 更可能指什么？</summary><div class="reveal">更可能指 response。补回去是 The response does not contain a name. 判断代词时也要看哪个事物能「包含名字」。</div></details><div class="endnote"><h3>最后 4 分钟</h3><p>不看译文，挑一句用中文复述。写下你判断的依据。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day6"><div class="row"><h2>独立读懂两段新材料</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button></div></div><p class="lead">先用 5 分钟复习 in、from、to，再用 10 分钟通读、10 分钟答题、10 分钟核对和复盘。每题都能从原文找到依据。</p><div class="status" role="status"></div><div class="block"><h3>独立阅读</h3><p class="sub">两段一共 8 题。先试着用自己的话讲出发生了什么，再选答案。拿不准时可以回看原文。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　数据导出</h3><button type="button" class="play" data-say="The app reads names from a file in folder B. It sends the names to the server. The server writes the names to a new file in folder A. It does not change the file in folder B." aria-label="朗读 The app reads names from a file in folder B. It sends the names to the server. The server writes the names to a new file in folder A. It does not change the file in folder B."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The app reads names from a file in folder B. It sends the names to the server. The server writes the names to a new file in folder A. It does not change the file in folder B.</p></div><div class="para"><div class="row"><h3>B　一封邮件</h3><button type="button" class="play" data-say="Mia gets an email from Sam. The email contains a photo. Mia saves the photo in a folder. She sends a copy of the photo to Ben. She does not send the email to Ben." aria-label="朗读 Mia gets an email from Sam. The email contains a photo. Mia saves the photo in a folder. She sends a copy of the photo to Ben. She does not send the email to Ben."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">Mia gets an email from Sam. The email contains a photo. Mia saves the photo in a folder. She sends a copy of the photo to Ben. She does not send the email to Ben.</p></div></div><details><summary>需要帮助时，点这里看生词</summary><p>names 是 name 的复数，指多个名字。email 是电子邮件，a copy of the photo 是照片的一份副本。</p></details><div class="test-area"><div class="row tally"><h3>阅读自测</h3><span id="answered">已选 0 / 8</span></div><fieldset class="examq"><legend>1. A 段中，应用最初从哪里读取名字？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q0" value="0" data-opt="0"><span>A 文件夹里的新文件</span></label><label class="examopt"><input type="radio" name="q0" value="1" data-opt="1"><span>B 文件夹里的文件</span></label><label class="examopt"><input type="radio" name="q0" value="2" data-opt="2"><span>服务器发来的请求</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　B 文件夹里的文件</b></p><p lang="en">from a file in folder B</p><p>from 指出来源，in folder B 说明这个文件的位置。</p><button class="back" data-back="1">回看第 2 课 ↗</button></div></fieldset><fieldset class="examq"><legend>2. 第二句的 It 指谁？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q1" value="0" data-opt="0"><span>应用</span></label><label class="examopt"><input type="radio" name="q1" value="1" data-opt="1"><span>服务器</span></label><label class="examopt"><input type="radio" name="q1" value="2" data-opt="2"><span>原文件</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　应用</b></p><p lang="en">The app reads … It sends …</p><p>第二句沿用前一句的执行者。应用把名字发送给服务器。</p><button class="back" data-back="5">回看第 6 课 ↗</button></div></fieldset><fieldset class="examq"><legend>3. 是谁把名字写入哪个文件？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q2" value="0" data-opt="0"><span>应用写入 B 中的原文件</span></label><label class="examopt"><input type="radio" name="q2" value="1" data-opt="1"><span>应用写入 A 中的新文件</span></label><label class="examopt"><input type="radio" name="q2" value="2" data-opt="2"><span>服务器写入 A 中的新文件</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　服务器写入 A 中的新文件</b></p><p lang="en">The server writes the names to a new file in folder A.</p><p>这句更换了主语。to 指向新文件，in 指出新文件的位置。</p><button class="back" data-back="2">回看第 3 课 ↗</button></div></fieldset><fieldset class="examq"><legend>4. A 段明确说明哪件事没有发生？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q3" value="0" data-opt="0"><span>应用没有读取原文件</span></label><label class="examopt"><input type="radio" name="q3" value="1" data-opt="1"><span>服务器没有改动 B 中的文件</span></label><label class="examopt"><input type="radio" name="q3" value="2" data-opt="2"><span>服务器没有写入新文件</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　服务器没有改动 B 中的文件</b></p><p lang="en">does not change the file in folder B</p><p>not 否定的是 change。最后的 in folder B 限定了哪个文件。</p><button class="back" data-back="4">回看第 5 课 ↗</button></div></fieldset><fieldset class="examq"><legend>5. B 段中，最初是谁给谁发了邮件？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q4" value="0" data-opt="0"><span>Mia 发给了 Sam</span></label><label class="examopt"><input type="radio" name="q4" value="1" data-opt="1"><span>Sam 发给了 Ben</span></label><label class="examopt"><input type="radio" name="q4" value="2" data-opt="2"><span>Sam 发给了 Mia</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　Sam 发给了 Mia</b></p><p lang="en">Mia gets an email from Sam.</p><p>gets 表示收到，from Sam 说明发件人是 Sam。</p><button class="back" data-back="1">回看第 2 课 ↗</button></div></fieldset><fieldset class="examq"><legend>6. Mia 把什么保存在文件夹里？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q5" value="0" data-opt="0"><span>照片</span></label><label class="examopt"><input type="radio" name="q5" value="1" data-opt="1"><span>整封邮件</span></label><label class="examopt"><input type="radio" name="q5" value="2" data-opt="2"><span>Ben 的名字</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　照片</b></p><p lang="en">saves the photo in a folder</p><p>saves 后面紧跟 the photo，in a folder 补充保存位置。</p><button class="back" data-back="0">回看第 1 课 ↗</button></div></fieldset><fieldset class="examq"><legend>7. Mia 把什么发给了 Ben？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q6" value="0" data-opt="0"><span>包含照片的原邮件</span></label><label class="examopt"><input type="radio" name="q6" value="1" data-opt="1"><span>照片的一份副本</span></label><label class="examopt"><input type="radio" name="q6" value="2" data-opt="2"><span>一整个文件夹</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　照片的一份副本</b></p><p lang="en">sends a copy of the photo to Ben</p><p>a copy of the photo 是被发送的内容，to Ben 指收件人。</p><button class="back" data-back="3">回看第 4 课 ↗</button></div></fieldset><fieldset class="examq"><legend>8. B 段最后一句能直接说明什么？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q7" value="0" data-opt="0"><span>Mia 删除了那封邮件</span></label><label class="examopt"><input type="radio" name="q7" value="1" data-opt="1"><span>Ben 没有收到任何照片</span></label><label class="examopt"><input type="radio" name="q7" value="2" data-opt="2"><span>Mia 没把那封邮件发给 Ben</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　Mia 没把那封邮件发给 Ben</b></p><p lang="en">does not send the email to Ben</p><p>被否定的是发送那封邮件。前一句仍然说她发了照片副本。</p><button class="back" data-back="5">回看第 6 课 ↗</button></div></fieldset><div class="actions align"><button id="grade" class="primary">交卷看解析</button><button class="ghost" id="redo" hidden>重新做题</button></div><div id="score" role="status" tabindex="-1"></div></div><noscript><details><summary>展开核对周测答案</summary><p>1. B 文件夹里的文件　from a file in folder B　from 指出来源，in folder B 说明这个文件的位置。</p><p>2. 应用　The app reads … It sends …　第二句沿用前一句的执行者。应用把名字发送给服务器。</p><p>3. 服务器写入 A 中的新文件　The server writes the names to a new file in folder A.　这句更换了主语。to 指向新文件，in 指出新文件的位置。</p><p>4. 服务器没有改动 B 中的文件　does not change the file in folder B　not 否定的是 change。最后的 in folder B 限定了哪个文件。</p><p>5. Sam 发给了 Mia　Mia gets an email from Sam.　gets 表示收到，from Sam 说明发件人是 Sam。</p><p>6. 照片　saves the photo in a folder　saves 后面紧跟 the photo，in a folder 补充保存位置。</p><p>7. 照片的一份副本　sends a copy of the photo to Ben　a copy of the photo 是被发送的内容，to Ben 指收件人。</p><p>8. Mia 没把那封邮件发给 Ben　does not send the email to Ben　被否定的是发送那封邮件。前一句仍然说她发了照片副本。</p></details></noscript><div class="endnote"><h3>读完后怎么复习</h3><p>7～8 分可以继续下一周。5～6 分先回看错题对应的课，隔天换顺序再复述。0～4 分先练第 1～4 课，每句只找一个位置或方向。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">写下本周反馈</button></div></section></article>
+<p class="sub source">例句和短文均为原创练习。技术段落描述示例程序的行为。</p><aside class="info">
+<details id="how"><summary>每天 35 分钟怎么安排？</summary><p><b>5 分钟复习。</b> 盖住中文，挑出前一课的一句英文，说说谁做了什么。看到 not，先弄清楚它否定哪个动作。第一课就从第一周的 The app reads a file. 开始。</p><p><b>8 分钟认词。</b> 在句子里选出最多 5 个不熟的词。尽量连着读，例如 read from a file（从文件读取）和 write to a file（写入文件）。朗读可以放慢。</p><p><b>10 分钟拆句。</b> 先自己分段，再点「看分组」。绿色标出位置、来源或去向，橙色提醒你注意否定。读一遍绿色部分前后各有什么词，最后再看译文。</p><p><b>8 分钟读新段落。</b> 两段都读完，再用中文回答。每题都从原文找出一小段英文作证据，点开题目核对。</p><p><b>4 分钟回顾。</b> 想再试试就做加练题，或者记下最容易读反的词组。如果连续练了几课，第二天挑一句没看中文的再读一遍。</p>
+<p><b>忙时练 10 分钟。</b> 用 2 分钟认词，4 分钟拆一句话，4 分钟读 A 段并答第一题。下次从停下的地方继续。</p>
+<p><b>听不到声音时，</b>将文件下载到电脑，用 Edge 或 Chrome 打开，确认系统有可用的英语语音。朗读是可选项，关掉声音也可以完成全部阅读练习。</p>
+</details>
+<details><summary>前四周的阅读目标</summary><div class="road"><div><b>第 1 周 · 句子的主干</b><p>The app reads a file. 看谁做什么，找状态、否定和代词。</p></div><div><b>第 2 周 · 位置和方向</b><p>The app reads data from a file. 找到数据、来源和去向。</p></div><div><b>第 3 周 · 权限和要求</b><p>You must save the file. 分清可以、必须和建议，留意否定。</p></div><div><b>第 4 周 · 条件和结果</b><p>If the file is empty, the app stops. 找出动作发生的条件。</p></div></div><p class="sub">周数只用来安排内容。上一周的句子还读不懂，就换几个熟悉的词再练。</p></details>
+<details id="review"><summary>把练习情况发给噜噜</summary>
+<p>把一条卡住的英文原句和你猜的意思写下来。复制到聊天里，我可以据此调整下一周的难度。</p>
+<textarea id="note" rows="5" aria-label="本周练习反馈" spellcheck="false">第 2 周 · 我的阅读反馈
+我最容易读反的是
+让我卡住的英文原句是
+我猜它的意思是
+每课大约用了 __ 分钟，下一周我想多练</textarea>
+<div class="align"><button id="copy" type="button" class="ghost">复制反馈</button><span id="feedback" role="status"></span></div>
+</details></aside>
+<footer><span id="saveInfo">打卡和笔记只保存在当前浏览器里，不会自动发给我。</span><button type="button" class="ghost" id="home">回到顶部 ↑</button></footer>
+<noscript>以下是可直接阅读的完整材料。下载文件后，用浏览器打开并启用 JavaScript 可使用打卡、朗读等功能。</noscript>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.day')], tabs=[...document.querySelectorAll('[data-day]')], picks=[["在 The file is in the folder. 里，哪一整块回答「在哪里」？", ["The file", "is", "in the folder"], 2, "in the folder 交代了位置。", "先找 in，再把它后面的地点一起读出来。"], ["The app reads data from a file. 这句话里，读取的内容是哪一块？", ["data", "The app", "from a file"], 0, "data 是被读取的内容，from a file 补充来源。", "试着先盖住 from a file，看看 reads 后面还剩什么。"], ["The app sends data to the server. 谁接收数据？", ["The app", "the server", "data"], 1, "to the server 说明服务器接收数据。", "找 to 后面的部分。data 是被发送的东西。"], ["The app moves a file from B to A. 移动的起点是哪里？", ["A", "a file", "B"], 2, "from B 给出起点，to A 给出终点。", "找 from 后面的字母。不要凭 A、B 的顺序猜。"], ["The request from the client is empty. 这里空的是什么？", ["The request", "the client", "the server"], 0, "把 from the client 暂时盖住，会看到 The request is empty.", "from the client 只说明来源。先看看它前面的名词。"], ["The server sends a response to the client. 谁发出响应？", ["the client", "The server", "a response"], 1, "The server 在句首，是执行 sends 的一方。接收方在 to 后面。", "找 sends 前面那一块，to 后面是接收方。"], null], key="read-english-week2-20261216";
+let st={},saveEnabled=true,activeButton,generation=0;
+try{st=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{saveEnabled=false}
+const thisBook = {n:2};
+const requested = Number(new URLSearchParams(location.search).get("lesson"))-1;
+let current=pages[requested]?requested:pages[st.day]?st.day:0,slow=st.slow??true;
+function stop(){
+ generation++;
+ if(activeButton)activeButton.classList.remove('playing');
+ activeButton=null;
+ if('speechSynthesis' in window)window.speechSynthesis.cancel()
+}
+function speak(btn){
+ stop();
+ const flag=generation, tip=pages[current].querySelector('.status');
+ tip.textContent='';
+ const unavailable=()=>{if(generation===flag){tip.textContent='当前没有可用的英文朗读。请下载后用浏览器打开，或在语音对话里跟读。';btn.classList.remove('playing')}};
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){unavailable();return}
+ try{
+  const engine=window.speechSynthesis, utterance=new SpeechSynthesisUtterance(btn.dataset.say);
+  const voices=engine.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+  const voice=voices.find(v=>/^en[-_]US$/i.test(v.lang)&&v.localService)||voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices[0];
+  if(voice)utterance.voice=voice;
+  utterance.lang=voice?.lang||'en-US';utterance.rate=slow ? 0.76 : 1;
+  activeButton=btn;btn.classList.add('playing');
+  utterance.onerror=unavailable;
+  utterance.onend=()=>{if(flag===generation){btn.classList.remove('playing');activeButton=null}};
+  engine.speak(utterance);
+  setTimeout(()=>{if(flag===generation&&activeButton===btn){stop();if(!tip.textContent)tip.textContent='如果没有声音，请试试用装有英语语音的浏览器打开文件。'}},15000)
+ }catch{unavailable()}
+}
+
+function save(){
+ const data={day:current,slow,answers,graded,done:pages.map(p=>p.querySelector('.complete').checked),notes:pages.map(p=>p.querySelector('.daily').value),feedback:$('note').value};
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{saveEnabled=false}
+ if(!saveEnabled)$('saveInfo').textContent='当前浏览器无法保存进度。请在关闭页面前复制笔记。'
+}
+function refresh(){
+ const n=pages.reduce((acc,p,i)=>{
+  const checked=p.querySelector('.complete').checked;
+  tabs[i].classList.toggle('done',checked);
+  tabs[i].setAttribute('aria-pressed',String(i===current));
+  const speed=p.querySelector('.speed');
+  speed.setAttribute('aria-pressed',String(slow));
+  speed.textContent=slow?'慢速播放':'正常语速';
+  return acc+Number(checked);
+ },0);
+ $('count').textContent='已练 '+n+' / '+pages.length+' 课';
+ $('prog').firstElementChild.style.width=(100*n/pages.length)+'%'
+}
+function change(i){
+ stop();current=i;
+ studyLib.set('books:last',{n:thisBook.n,day:i});
+ if (location.protocol==='https:' || location.protocol==='http:') {
+   const url=new URL(location.href);
+   url.searchParams.set('lesson',i+1);
+   if (url.hash==='#note' && i!==requested) url.hash='';
+   history.replaceState(null,'',url);
+ }
+ document.querySelector('.pace').hidden=i===6;
+ pages.forEach((p,k)=>{p.hidden=i!==k});
+ refresh();save()
+}
+const keys=[1, 0, 2, 1, 2, 0, 1, 2], items=[...document.querySelectorAll('.examq')];
+let answers=keys.map((_,j)=>Number.isInteger(st.answers?.[j])?st.answers[j]:-1);
+let graded=!!st.graded && answers.every(v=>v>=0);
+function resultLine(){
+ const mistakes=answers.flatMap((val,i)=>val===keys[i]?[]:[i+1]);
+ return '第 2 周自测得分 '+(keys.length-mistakes.length)+' / '+keys.length+'。'+(mistakes.length?'请帮我复习第 '+mistakes.join('、')+' 题。':'我想试一段新材料。');
+}
+function paintExam(){
+ const total=answers.filter(v=>v>=0).length;
+ $('answered').textContent='已选 '+total+' / '+keys.length;
+ $('grade').hidden=graded;$('redo').hidden=!graded;
+ items.forEach((item,i)=>{
+  const labels=item.querySelectorAll('.examopt');
+  item.querySelectorAll('[data-opt]').forEach((radio,j)=>{
+   radio.checked=answers[i]===j;radio.disabled=graded;
+   labels[j].classList.toggle('rightanswer',graded&&j===keys[i]);
+   labels[j].classList.toggle('wronganswer',graded&&j===answers[i]&&answers[i]!==keys[i]);
+  });
+  item.querySelector('.correction').hidden=!graded;
+  item.querySelector('.mark').textContent=graded?(answers[i]===keys[i]?'答对了':'再看一遍'):'';
+ });
+ const score=answers.filter((v,i)=>v===keys[i]).length;
+ $('score').textContent=graded?'你答对了 '+score+' / '+keys.length+' 题。每道题下方都有英文依据和解析。':'';
+}
+items.forEach((item,i)=>{
+ item.querySelectorAll('[data-opt]').forEach((b,j)=>b.onchange=()=>{if(b.checked&&!graded){answers[i]=j;paintExam();save()}});
+ const back=item.querySelector('.back');
+ back.onclick=()=>{change(Number(back.dataset.back));$('days').scrollIntoView({block:'start'})};
+});
+$('grade').onclick=()=>{
+ const i=answers.indexOf(-1);
+ if(i>=0){
+   $('score').textContent='第 '+(i+1)+' 题还没选，请答完后再交卷。';
+   items[i].scrollIntoView({block:'center'});items[i].querySelector('[data-opt]').focus({preventScroll:true});return;
+ }
+ graded=true;paintExam();save();$('score').focus({preventScroll:true});
+};
+$('redo').onclick=()=>{
+ answers=keys.map(()=>-1);graded=false;paintExam();save();
+ pages[6].querySelector('.passages').scrollIntoView({block:'start'})
+};
+paintExam();
+
+$('note').value=st.feedback??$('note').value;
+$('note').oninput=()=>{save();$('feedback').textContent=''};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText((graded?resultLine()+'\n':'')+$('note').value);$('feedback').textContent='已复制，回到聊天粘贴即可。'}catch{$('note').select();$('feedback').textContent='文字已选中，请手动复制。'}
+};
+$('home').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+pages.forEach((p,i)=>{
+ tabs[i].onclick=()=>change(i);
+ const hide=p.querySelector('.hide');
+ if(hide){
+  const split=p.querySelector('.split');
+  split.onclick=()=>{
+    const visible=split.getAttribute('aria-pressed')!=='true';
+    split.setAttribute('aria-pressed',String(visible));
+    split.textContent=visible?'收起分组':'看分组';
+    p.querySelector('.listen').classList.toggle('grouped',visible)
+  };
+  const translate=visible=>{
+   hide.setAttribute('aria-pressed',String(visible));
+   hide.textContent=visible?'收起译文':'看译文';
+   p.querySelectorAll('.meaning').forEach(el=>el.hidden=!visible)
+  };
+  translate(false);hide.onclick=()=>translate(hide.getAttribute('aria-pressed')!=='true');
+ }
+ p.querySelector('.speed').onclick=()=>{slow=!slow;refresh();save()};
+ p.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b));
+ p.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+  const correct=+b.dataset.choice===picks[i][2];
+  p.querySelectorAll('[data-choice]').forEach(opt=>opt.classList.remove('chosen','missed'));
+  b.classList.add(correct?'chosen':'missed');
+  p.querySelector('.result').textContent=picks[i][correct?3:4]
+ });
+ const note=p.querySelector('.daily'), done=p.querySelector('.complete');
+ note.value=st.notes?.[i]||'';note.oninput=save;
+ done.checked=!!st.done?.[i];done.onchange=()=>{refresh();save()};
+ p.querySelector('.next').onclick=()=>{
+  if(i+1<pages.length){change(i+1);$('days').scrollIntoView({block:'start'})}
+  else{stop();$('review').open=true;$('review').scrollIntoView({block:'center'});$('note').focus({preventScroll:true})}
+ }
+});
+document.body.classList.add('ready');change(current);
+
+</script>
+<script>
+(()=>{
+ const {byId,icon,toggle,saved,markNav}=studyLib;markNav('home');
+ const fav=byId('star'),week=thisBook.n;
+ const draw=()=>{const on=saved(week);fav.innerHTML=icon('save',17)+(on?'已收藏':'收藏本周');fav.setAttribute('aria-pressed',String(on))};
+ fav.onclick=()=>{toggle(week);draw()};draw();
+ byId('grab').insertAdjacentHTML('afterbegin',icon('download',17));
+ if(location.hash==='#note'){requestAnimationFrame(()=>{const field=document.querySelector('.day:not([hidden]) .daily');if(field){field.scrollIntoView({block:'center'});field.focus({preventScroll:true})}})}
+ window.addEventListener('pageshow',draw);
+})();
+</script></body></html>

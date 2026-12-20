@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从头学英语 · 第 3 周｜可以、必须，还是建议？</title>
+<style>:root{--ink:#172f39;--muted:#506770;--bg:#f6f6f0;--panel:#fffefa;--line:#dbe3df;--teal:#086956;--pale:#e7f3ea;--warm:#fbf0d6;--serif:"Georgia","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:978px;margin:auto;padding:0 32px 42px}
+p,h1,h2,h3{margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:0;padding:0;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c1802f;outline-offset:3px}
+button:hover{color:var(--teal)}
+button:active{transform:translateY(1px)}
+header,.row,.align,footer,.right{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{height:72px;border-bottom:1px solid #cedbd5}
+.brand{font-size:16px;font-weight:760;letter-spacing:.07em;gap:9px}
+.badge,.eye{font:700 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--teal)}
+.badge{border-left:1px solid #becdc6;padding-left:13px}
+#prog{height:6px;border-radius:4px;background:#dde5de;display:block;width:100px;overflow:hidden}
+#prog i{display:block;background:var(--teal);height:100%;transition:.2s}
+.sub,.right{font-size:14px;color:var(--muted)}
+.hero{display:flex;position:relative;align-items:center;justify-content:space-between;gap:14px;padding:25px 0 23px}
+.hero h1{font-size:clamp(25px,4vw,36px);font-weight:780;line-height:1.32;margin:7px 0 10px;letter-spacing:.01em}
+.hero p{color:var(--muted);max-width:630px}
+.art{width:180px;flex-shrink:0}
+nav{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-bottom:18px}
+nav button{position:relative;border:1px solid #cfdbd4;min-height:68px;padding:10px 5px;border-radius:12px;background:var(--panel);font-weight:650;font-size:15px}
+nav button span{display:block;font:500 13px/1.7 ui-monospace,monospace;color:var(--muted)}
+nav button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+nav button[aria-pressed=true] span{color:#bcdfd8}
+nav button.done:after{content:"✓";position:absolute;right:6px;top:5px;background:var(--teal);color:#fff;font-size:11px;width:17px;height:17px;border-radius:50%}
+nav button.done[aria-pressed=true]:after{color:var(--ink);background:#ceebd8}
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 30px;box-shadow:0 3px 9px #14392f05}
+h2{font-size:24px;line-height:1.4}
+h3{font-size:17px;line-height:1.6}
+.lead{margin:7px 0 16px;font-size:15px;color:var(--muted)}
+.pill,.ghost,.primary{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:6px;min-height:40px;background:transparent;border:1px solid #c9d8cf;font-size:14px;font-weight:600;padding:7px 13px;border-radius:10px}
+.pill[aria-pressed=true],.pill:hover,.ghost:hover{background:var(--pale);border-color:#adcdc0;color:var(--teal)}
+.primary{color:#fff;background:var(--teal);border-color:var(--teal);min-height:44px;padding:9px 18px;font-size:15px}
+.primary:hover{color:white;background:#10584c}
+.tools{gap:7px}
+.sentence{display:flex;align-items:center;gap:15px;padding:17px 0;border-top:1px solid var(--line)}
+.play{background:var(--pale);border-radius:50%;color:var(--teal);display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px}
+.play.playing,.play:hover,.word.playing{background:var(--teal);color:white}
+.english{font:600 24px/1.3 var(--serif);margin-bottom:3px;overflow-wrap:anywhere}
+.meaning{color:var(--muted);font-size:15px}
+.cover .english{font:500 15px/1.8 inherit;color:var(--teal)}
+.cover .english button{font:600 15px/1.9 system-ui;color:var(--teal);border-bottom:1px dashed}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 20px}
+.word{padding:6px 11px;border-radius:9px;background:#f0f3ef;font-size:14px;display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.word b{font-size:16px;font-weight:650}
+.green{color:var(--teal)}
+.hint{border-radius:12px;padding:15px 18px;background:var(--warm);font-size:15px}
+.hint strong{display:block;margin-bottom:3px;color:#7c5319;font-size:14px}
+.block{padding:20px 0 15px}
+details{margin:0;border-top:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:auto;color:var(--teal);font-size:20px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding-top:7px;font-size:15px}
+.reveal{margin-top:10px;color:var(--teal);padding:12px 16px;background:var(--pale);border-radius:10px}
+.reveal b{font-size:18px}
+.reveal button{background:white;min-width:36px;width:36px;height:36px}
+.reveal .align+.align{margin-top:7px}
+.end{margin-top:9px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+label{display:flex;gap:9px;font-size:15px;align-items:center;cursor:pointer;min-height:38px}
+input[type=checkbox]{accent-color:var(--teal);margin:0;width:20px;height:20px}
+.status:not(:empty){padding:11px 12px;border:1px solid #e2c486;border-radius:8px;background:var(--warm);font-size:14px;margin-bottom:15px}
+.info{margin:18px 0;padding:5px 23px;border:1px solid var(--line);border-radius:15px;background:#fcfcf7}
+.info details:first-child{border:0}
+.info p:last-child{padding-bottom:5px}
+.report{padding-top:12px}
+textarea{resize:vertical;width:100%;border:1px solid #bed3cb;border-radius:8px;background:#fff;padding:12px;font-size:15px;margin:8px 0 4px}
+.road{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0 5px}
+.road div{border-left:3px solid #a9c6b8;padding:0 10px}
+.road p{color:var(--muted);padding-top:3px;font-size:14px}
+footer{font-size:13px;color:var(--muted);align-items:start}
+#feedback{font-size:14px;color:var(--teal)}
+@media(max-width:720px){
+main{padding:0 15px 32px}header{height:58px}.badge{font-size:11px;padding-left:8px}.brand{font-size:15px;gap:7px}
+#prog{width:55px}.right{font-size:13px;gap:7px}
+.hero{padding:21px 0 19px;gap:0}.hero p{font-size:14px}.hero .art{width:96px;position:absolute;right:1px;top:8px}
+.hero h1{max-width:calc(100% - 62px);font-size:24px;margin-top:9px}.eye{font-size:11px}
+nav{grid-template-columns:repeat(var(--mob),1fr);gap:6px;margin-bottom:12px}nav button{min-height:58px;font-size:14px;padding:6px 2px}nav button span{font-size:12px}
+.paper{padding:18px 16px;border-radius:16px}.paper>.row:first-child{align-items:flex-start;flex-wrap:wrap;gap:9px}h2{font-size:21px}h3{font-size:16px}
+.tools{gap:6px}.pill,.ghost{min-height:36px;font-size:13px;padding:6px 10px}
+.english{font-size:22px}.sentence{gap:11px;padding:14px 0}.meaning,.lead{font-size:14px}
+.play{min-width:40px;width:40px;height:40px}.info{padding:3px 15px}
+.hint{padding:12px 14px}.hint,.word{font-size:14px}.word b{font-size:15px}.words{gap:6px}.word{padding:5px 8px}
+.end{gap:8px}.primary{font-size:14px;min-height:42px;padding:7px 12px}
+summary{font-size:15px}.road{grid-template-columns:1fr}footer{font-size:12px}
+}
+@media(max-width:420px){.hero .art{width:74px;top:12px}.hero h1{font-size:22px}#prog{display:none}.end label{font-size:14px}.end{gap:7px}.brand svg{width:22px}.badge{letter-spacing:0}.sub{font-size:13px}}
+
+.pace{font-size:14px;margin:-2px 0 16px;color:var(--muted);text-align:center;text-wrap:balance}
+@media(max-width:720px){.pace{font-size:13px;line-height:1.8;margin:0 0 12px}}
+[hidden]{display:none!important}.words{margin-top:12px;margin-bottom:4px}
+.gl{margin-bottom:5px}.gl summary{color:var(--teal);font-size:15px}.sentence{padding:14px 0}
+.try{padding:21px 0;border-bottom:1px solid var(--line)}.try p,.endnote p{font-size:15px;margin:4px 0 10px}
+.options{flex-wrap:wrap;gap:8px}.options button{font:600 18px/1.4 Georgia,serif;padding:8px 18px}
+.options .chosen{background:#bde8d3;border-color:#4e927e;color:#064f3f}.options .missed{background:#fbefd9;border-color:#cca865}
+.result:not(:empty){margin-top:10px;color:#196450;font-size:15px}
+.passage{font-size:16px}.passages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.para{padding:14px 18px 20px;border:1px solid #cddcd5;border-radius:12px;background:#f4f7f2}
+.para h3{color:var(--teal);font-size:15px}.para p{font:500 21px/1.6 Georgia,serif;margin-top:7px}.para .play{width:35px;min-width:35px;height:35px;background:#e1ebe5}
+.para .play:hover,.para .play.playing{color:white;background:#006b58}.check{margin:16px 0 8px}.endnote{padding-top:14px;border-top:1px solid var(--line)}
+.endnote textarea{margin-top:0}.source{margin-top:15px;text-align:center;font-size:13px}
+.day+.day{margin-top:10px}.ready .day+.day{margin-top:0}
+@media (max-width:720px){.passages{grid-template-columns:1fr}.options button{padding:7px 11px;font-size:17px}.para p{font-size:19px}.hero .art{width:80px;top:4px}.hero h1{margin-top:11px}.hero p{margin-top:14px}.hero .eye{font-size:10px;letter-spacing:0}.english{font-size:21px}.badge{font-size:11px}.hero{padding:18px 0 15px}.brand{gap:5px}nav button.done:after{right:3px;top:2px;width:14px;height:14px;font-size:10px}}
+@media (max-width:350px){.hero .art{width:60px;top:18px}.hero h1{font-size:21px}.right{font-size:12px}.brand{font-size:14px}nav button span{font-size:11px}.english{font-size:20px}.tools{flex-wrap:wrap}}
+@media print{.ready .day[hidden]{display:block!important}.meaning[hidden]{display:block!important}.day{break-before:page}.hero,nav,button,.tools,footer,.end,.info,.art,.try{display:none!important}.paper{border:none;box-shadow:none;padding:0}.day:first-child{break-before:auto}body{font-size:13px}.para p,.english{font-size:16px}.sentence,.block,details{padding:6px 0}}
+.hero h1{font-size:clamp(24px,4vw,34px)}
+.english{line-height:1.52;font-weight:500;font-size:25px}
+.english .part{border-radius:6px;transition:background .15s}
+.grouped .part{display:inline-block;line-height:1.45;padding:2px 6px;margin:2px 0;background:#eaf0f2}
+.grouped .pp{color:#075445;background:#d3efdf}
+.grouped .neg{color:#9a4108;background:#ffead0}
+.extra summary{color:#0b6757}
+.test-area{padding-top:15px}.tally{padding:10px 0}.tally span,.back{font-size:14px;color:var(--teal);font-weight:600}
+.examq{padding:0 0 13px;border:0;min-width:0;margin:10px 0 14px;border-bottom:1px solid var(--line)}
+.examq legend{font-weight:650;line-height:1.6;padding:5px 0}
+.testopts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0}
+.examopt{padding:8px 10px;background:#f5f6ef;border:1px solid #e0e6dd;border-radius:10px;font-size:15px;line-height:1.6}
+.examopt:has(input:checked){background:#e1f2ea;border-color:#277e68}
+.examopt input{accent-color:var(--teal);width:17px;height:17px;flex-shrink:0;margin:0}
+.examopt.rightanswer{border-color:#307e68;background:#dff3e8}
+.examopt.wronganswer{border-color:#c37c43;background:#ffefd9}
+.correction{padding:12px 16px;border-radius:10px;background:#eff5f0;margin:10px 0;font-size:15px}
+.correction .mark{color:#076251}.correction p[lang=en]{font:600 18px/1.45 Georgia,serif;padding:4px 0}
+.back{min-height:32px;margin-top:4px;text-decoration:underline;text-underline-offset:4px}
+.actions{margin-bottom:14px}#score:not(:empty){background:#fff2d8;padding:14px;font-weight:600;border-radius:10px;margin:0 0 16px}
+.ready .day>.row:first-child{flex-wrap:wrap;gap:12px}
+@media(max-width:800px){.testopts{grid-template-columns:1fr}.examopt{min-height:43px}.hero h1{font-size:23px}.english{font-size:21px}nav button{font-size:14px}.tools{flex-wrap:wrap}}
+@media(max-width:480px){.hero .art{width:66px;top:8px}.hero h1{font-size:22px}.hero p{margin-top:14px}.pill{font-size:13px;padding:6px 8px}.options button{font-size:16px}.tools{gap:6px}.hero .eye{font-size:11px}nav button{font-size:13px}.ready .day>.row:first-child{display:block}.tools{margin-top:12px}.english{font-size:20px}h2{font-size:20px}.para p{font-size:19px}.hero{padding-top:14px}}
+@media(max-width:350px){.hero .art{display:none}.hero h1{max-width:none}nav button{font-size:12px}.pill{padding:6px;font-size:12px}}
+</style>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTMiIGZpbGw9IiMwODZhNWMiLz48cGF0aCBkPSJNOCAxMnE3LTIgMTMgM3YxOXEtNi01LTEzLTN6bTI4IDBxLTctMi0xMyAzdjE5cTYtNSAxMy0zWiIgZmlsbD0iI2ZmZmRmMCIvPjxwYXRoIGQ9Ik0yOSAxMHYxMmwzLTIgMyAyVjEwWiIgZmlsbD0iI2ZmYmU1MSIvPjxwYXRoIGQ9Im0xMiAxOCA1IDFtLTUgNCA1IDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc4YjZhNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=">
+<style>
+#topbar{background:#fff;border-bottom:1px solid #e3eae8;color:#182f2e;font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#topbar *{box-sizing:border-box}
+#topbar .mast{height:76px;width:min(1100px,92%);display:flex;align-items:center;justify-content:space-between;margin:0 auto;gap:16px}
+#topbar a{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+#topbar .logo-link{font-weight:750;font-size:1.28rem;letter-spacing:.015em;white-space:nowrap;gap:11px}
+#topbar .navlinks{display:flex;gap:30px;align-items:stretch;height:100%}
+#topbar .navlinks a{position:relative;display:flex;justify-content:center;font-weight:500;color:#526766;font-size:.96875rem;padding-inline:4px;gap:8px}
+#topbar .navlinks a[aria-current],#topbar .navlinks a:hover{color:#076a59}
+#topbar .navlinks a[aria-current]{font-weight:650}
+#topbar .navlinks a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;background:#107664;border-radius:5px 5px 0 0;height:3px}
+@media(max-width:680px){#topbar .mast{height:auto;flex-wrap:wrap;gap:10px;padding-top:14px}#topbar .logo-link{font-size:1.14rem}#topbar .logo-link img{width:32px;height:32px}#topbar .navlinks{height:42px;width:100%;gap:0;justify-content:space-between}#topbar .navlinks a{font-size:.9rem;padding-inline:1px;gap:5px}#topbar .navlinks svg{width:16px}}
+header{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 0}
+.booknav,.booknav a,.booknav button{display:flex;align-items:center;gap:8px}
+.booknav{flex-wrap:wrap;gap:16px;font-size:15px}
+.booknav a,.booknav button{color:#086956;text-decoration:none;background:none;border:none;padding:6px 0;font-size:inherit}
+.booknav a:hover,.booknav button:hover{text-decoration:underline;text-underline-offset:4px}
+#star[aria-pressed=true] svg{fill:#086956}
+.paper>.row:first-child,.tools{flex-wrap:wrap}
+@media(max-width:680px){.booknav{gap:14px;font-size:14px}header{gap:5px}header .right{margin-left:auto}}
+@media print{#topbar,header .booknav{display:none}}
+</style>
+</head>
+<body>
+<div id="topbar"></div><script>
+(() => {
+const symbols={
+ home:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+ save:'<path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4-7 4Z"/>',
+ note:'<path d="M11 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-5"/><path d="m16 4 1.7-1.7a2.7 2.7 0 0 1 3.8 3.8L11 16.5l-4 1 1-4Z"/><path d="m15 5 4 4"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ play:'<path d="M6 5c0-1 1-1.8 2.2-1.1L20 11c.8.5.8 1.6 0 2.1L8.2 20c-1.2.7-2.2 0-2.2-1.1Z" fill="currentColor" stroke="none"/>',
+ book:'<path d="M2.5 5c3.7-1.2 6.5-.7 9.5 1.6C15 4.3 18 3.8 21.5 5v14c-3.6-1.4-6.4-1-9.5 1.1-3.2-2.1-6-2.5-9.5-1.1Z"/><path d="M12 7v13"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
+ exam:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="8" y="2" width="8" height="5" rx="1.5" fill="white"/><path d="m9 14 2 2 4-5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
+ download:'<path d="M12 3v12m-4-4 4 4 4-4M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>'
+};
+const icon=(name,size=19)=>'<svg width="'+size+'" height="'+size+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+symbols[name]+'</svg>';
+const byId=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const get=(k,def=null)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}};
+const set=(k,val)=>{try{localStorage.setItem(k,JSON.stringify(val));return true}catch{return false}};
+const getBook=w=>get(w.key,{done:w.lessons.map(()=>false),day:0});
+const href=(w,i)=>'./'+encodeURIComponent(w.filename)+(i==null?'':'?lesson='+(i+1));
+const saved=n=>get('books:saved:'+n,false);
+const toggle=n=>set('books:saved:'+n,!saved(n));
+const navs=[['home','学习首页'],['save','我的收藏'],['note','学习笔记']];
+byId('topbar').innerHTML='<div class="mast"><a class="logo-link" href="../english.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTMiIGZpbGw9IiMwODZhNWMiLz48cGF0aCBkPSJNOCAxMnE3LTIgMTMgM3YxOXEtNi01LTEzLTN6bTI4IDBxLTctMi0xMyAzdjE5cTYtNSAxMy0zWiIgZmlsbD0iI2ZmZmRmMCIvPjxwYXRoIGQ9Ik0yOSAxMHYxMmwzLTIgMyAyVjEwWiIgZmlsbD0iI2ZmYmU1MSIvPjxwYXRoIGQ9Im0xMiAxOCA1IDFtLTUgNCA1IDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc4YjZhNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" alt="" width="38" height="38">从头学英语</a><div class="navlinks" role="navigation" aria-label="主导航">'+navs.map(([n,t])=>'<a href="../english.html'+(n==='home'?'':'#'+n)+'" data-page="'+n+'">'+icon(n,18)+t+'</a>').join('')+'</div></div>';
+function markNav(page){document.querySelectorAll('[data-page]').forEach(x=>{if(x.dataset.page===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+window.studyLib={byId,esc,icon,get,set,getBook,href,saved,toggle,markNav};
+})();
+
+</script>
+<main>
+<header>
+ <div class="booknav"><a href="../english.html#week-3">每周目录</a><button id="star" type="button"></button><a href="./从头学英语_第3周_许可要求和建议.html" download="从头学英语_第3周_许可要求和建议.html" id="grab">下载本周</a></div>
+ <div class="right"><span id="count">7 课阅读练习</span><span id="prog"><i></i></span></div>
+</header>
+<section class="hero">
+ <div><div class="eye">第 3 周　/　2026.12.21 — 12.27</div>
+ <h1>可以、必须，还是建议？</h1>
+ <p id="goal">2026 年 12 月 21 日至 27 日。从 API 说明、报错和生活告示中，读出谁可以、必须或应该做什么，分清「禁止」和「不必」。</p></div>
+ <svg class="art" viewBox="0 0 200 132" fill="none" aria-hidden="true"><circle cx="99" cy="65" r="60" fill="#dfecdf"/>
+<g stroke-width="3" stroke="#193d45" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 85 65)"><rect x="37" y="14" width="96" height="104" rx="7" fill="#8ebcac"/><rect x="46" y="8" width="96" height="104" rx="7" fill="#fffefa"/>
+<path d="M61 27h30m-30 44h32M61 85h40M61 96h21" stroke="#80a59a" stroke-width="4"/>
+<path d="m75 38-12 10 12 9m28-19 12 10-12 9m-9-22L84 60" stroke="#076451" stroke-width="4"/></g>
+<path d="m141 90 30 23" stroke-width="12"/><path d="m141 90 30 23" stroke="#efbe64" stroke-width="6"/>
+<circle cx="125" cy="77" r="25" fill="#ffdd93"/><circle cx="125" cy="77" r="19" fill="#fffefa"/><path d="M116 83l7-16 7 16m-10-6h7"/>
+<path d="M164 23v14m-7-7h14m-143 47v10m-5-5h10" stroke="#ca8c28"/></g></svg>
+</section>
+<nav id="days" style="--n:7;--mob:4" aria-label="选择课程"><button type="button" data-day="0"><span>12/21 周一</span>can</button><button type="button" data-day="1"><span>12/22 周二</span>must</button><button type="button" data-day="2"><span>12/23 周三</span>should</button><button type="button" data-day="3"><span>12/24 周四</span>must not</button><button type="button" data-day="4"><span>12/25 周五</span>不必</button><button type="button" data-day="5"><span>12/26 周六</span>条件</button><button type="button" data-day="6"><span>12/27 周日</span>周测</button></nav>
+<p class="pace">5 分钟复习　·　8 分钟认词　·　10 分钟拆句　·　8 分钟阅读　·　4 分钟回顾</p><article id="lesson" aria-label="本课练习"><section class="paper day" id="day0"><div class="row"><h2>12/21 周一 · 能做，还是获准做？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">先用 5 分钟做下面三题。第 2 周还没读完也可以试，忘了就看提示。每题 1 分，答出全部要点才计分。</p><div class="status" role="status"></div><div class="warm"><h3>第 2 周回顾 · 先答后看</h3>
+<p lang="en">1. The app copies a note from folder C to folder A.</p>复制的是什么？原件和副本分别在哪儿？
+<p lang="en">2. The server reads the ID from the request. It does not save the ID.</p>It 指谁？哪个动作没做？
+<p lang="en">3. Eva gets a map from Li. She sends it to Jo.</p>谁把什么转给了谁？
+<details><summary>需要提示时展开</summary><p>note 便条，folder 文件夹，ID 编号，request 请求，save 保存，map 地图。gets 表示收到。</p></details>
+<details><summary>核对三题答案和理由</summary><p>1. 复制便条。from folder C 指原件在 C，to folder A 指副本放在 A。</p><p>2. It 指服务器。reads 说明它读了编号，does not 只否定 save，没有保存编号。</p><p>3. Eva 把地图转给 Jo。She 指 Eva，it 指地图，Li 是最初的发送者。</p><p>能指出英文依据才算答对。2～3 分就接着读。0～1 分先把 from、to、not 标出来，把代词换回原词再读一次，不用补整周。</p></details></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The app can read this file." aria-label="朗读 The app can read this file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part pp">can</span> <span class="part">read</span> <span class="part">this file.</span></div><div class="meaning">这个应用能读取这个文件。</div></div></div><div class="sentence"><button type="button" class="play" data-say="You can use this desk." aria-label="朗读 You can use this desk."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp">can</span> <span class="part">use</span> <span class="part">this desk.</span></div><div class="meaning">你可以使用这张桌子。</div></div></div><div class="sentence"><button type="button" class="play" data-say="She can send a photo to Ben." aria-label="朗读 She can send a photo to Ben."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">She</span> <span class="part pp">can</span> <span class="part">send</span> <span class="part">a photo</span> <span class="part">to Ben.</span></div><div class="meaning">她可以给 Ben 发一张照片。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="can"><b lang="en">can</b>能，可以</button><button type="button" class="word" data-say="use"><b lang="en">use</b>使用</button><button type="button" class="word" data-say="desk"><b lang="en">desk</b>桌子</button><button type="button" class="word" data-say="return"><b lang="en">return</b>返回</button><button type="button" class="word" data-say="room"><b lang="en">room</b>房间</button></div></details><div class="hint"><strong>找出 can 后面的动作</strong>The app / can / read / this file. 应用是执行者，can 说它有这个能力，read 是读，this file 是读的对象。桌边告示里的 You can 则给人许可。看上下文判断。即使主语是 she，也写 can send，动词用原形，不加 s。</div><div class="try"><h3>试一试</h3><p>The app can ___ data from a file. 选出 can 后的动词。</p><div class="align options"><button class="ghost" data-choice="0">reads</button><button class="ghost" data-choice="1">read</button><button class="ghost" data-choice="2">reading</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">method 是方法，here 是这里，on 是在……上面。读 A 时把 It 换成具体名词，读 B 时找出允许的动作。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　Java 方法说明</h3><button type="button" class="play" data-say="This method can read a name from a file. It can return the name. It does not change the file." aria-label="朗读 This method can read a name from a file. It can return the name. It does not change the file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">This method can read a name from a file. It can return the name. It does not change the file.</p></div><div class="para"><div class="row"><h3>B　共享办公室告示</h3><button type="button" class="play" data-say="You can use the desk in Room B. You can read here. The key is on the desk." aria-label="朗读 You can use the desk in Room B. You can read here. The key is on the desk."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">You can use the desk in Room B. You can read here. The key is on the desk.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A · 谁能从哪里读出什么？</summary><div class="reveal"><b lang="en">This method / read a name / from a file</b><p>方法能从文件读出一个名字。name 是读到的内容，file 是来源。</p></div></details><details><summary>A · It 指谁？能返回什么？哪个动作被否定？</summary><div class="reveal"><b lang="en">It can return the name. / does not change the file</b><p>It 指方法，能返回名字。否定的是修改文件。不能从 can 断定方法已经执行。</p></div></details><details><summary>B · 哪两件事获准做？钥匙放哪儿？</summary><div class="reveal"><b lang="en">can use / can read / on the desk</b><p>可以用 B 室的桌子，也可以在这里阅读。最后一句说明钥匙在桌上。</p></div></details><details class="extra"><summary>加练　The app can send a message. 能确定消息已经发出吗？</summary><div class="reveal">不能。can send 只说明具备发送能力。</div></details><details><summary>读完再看 · 两段参考译文</summary><p><b>A　</b>这个方法能从一个文件中读取一个名字，也能返回这个名字。它不会修改该文件。</p><p><b>B　</b>你可以用 B 室的桌子，也可以在这里阅读。钥匙在桌上。</p></details><div class="endnote"><h3>最后 4 分钟</h3><p>遮住译文，用「能」和「可以」各复述一句。自己检查有没有把 can 说成「已经」。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day1"><div class="row"><h2>12/22 周二 · 哪一项缺了就不行？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">快问：The app can read the file. 能断定它一定会读吗？先写下理由，再看下方提示。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="You must send an ID." aria-label="朗读 You must send an ID."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp">must</span> <span class="part">send</span> <span class="part">an ID.</span></div><div class="meaning">你必须发送一个编号。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The request must include a name." aria-label="朗读 The request must include a name."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The request</span> <span class="part pp">must</span> <span class="part">include</span> <span class="part">a name.</span></div><div class="meaning">请求必须包含一个名字。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The file must be in folder A." aria-label="朗读 The file must be in folder A."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The file</span> <span class="part pp">must</span> <span class="part">be</span> <span class="part">in folder A.</span></div><div class="meaning">文件必须在 A 文件夹里。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="must"><b lang="en">must</b>必须</button><button type="button" class="word" data-say="include"><b lang="en">include</b>包含</button><button type="button" class="word" data-say="ID"><b lang="en">ID</b>编号</button><button type="button" class="word" data-say="show"><b lang="en">show</b>出示</button><button type="button" class="word" data-say="card"><b lang="en">card</b>卡片，证件</button></div></details><div class="hint"><strong>动作和状态都能成为要求</strong>复习答案：can read 只说能读。现在看 The request / must / include / a name。这里的规则要求请求里有名字。The file is in folder A. 说现在的位置，加上 must 以后用 be 代替 is，说明文件要放在哪里。</div><div class="try"><h3>试一试</h3><p>规定文件必须在 A 中。The file must ___ in folder A.</p><div class="align options"><button class="ghost" data-choice="0">be</button><button class="ghost" data-choice="1">is</button><button class="ghost" data-choice="2">has</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">client 是客户端，at the door 是在门口。给每段找一条硬性要求，再找一件允许做的事。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　API 请求说明</h3><button type="button" class="play" data-say="The client must send a request to the server. The request must include an ID. It can include a name." aria-label="朗读 The client must send a request to the server. The request must include an ID. It can include a name."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The client must send a request to the server. The request must include an ID. It can include a name.</p></div><div class="para"><div class="row"><h3>B　图书馆入口</h3><button type="button" class="play" data-say="You must show your card at the door. You can use a desk in Room A." aria-label="朗读 You must show your card at the door. You can use a desk in Room A."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">You must show your card at the door. You can use a desk in Room A.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A · 谁必须给谁发什么？</summary><div class="reveal"><b lang="en">The client / must send a request / to the server</b><p>客户端必须向服务器发送请求。to 后面是接收方。</p></div></details><details><summary>A · ID 和名字都必填吗？It 指谁？</summary><div class="reveal"><b lang="en">must include an ID / It can include a name</b><p>请求必须有编号。It 指请求，名字可以包含，文中没有要求必填。</p></div></details><details><summary>B · 进门要做什么？一定要用 A 室的桌子吗？</summary><div class="reveal"><b lang="en">must show your card / can use a desk</b><p>必须在门口出示证件。可以用 A 室的桌子，没有要求一定要用。</p></div></details><details class="extra"><summary>加练　The ID is in the request. 和 The ID must be in the request. 哪句能说明请求里已有编号？</summary><div class="reveal">第一句。第二句只规定编号必须在哪里，无法确认实际请求是否合格。</div></details><details><summary>读完再看 · 两段参考译文</summary><p><b>A　</b>客户端必须向服务器发送一个请求。请求必须有编号，还可以有名字。</p><p><b>B　</b>你必须在门口出示证件。你可以用 A 室的桌子。</p></details><div class="endnote"><h3>最后 4 分钟</h3><p>再读 A，写下「发送者、接收者、必填项」三项，用英文核对。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day2"><div class="row"><h2>12/23 周三 · 建议做到哪一步？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">复习：You must save the file. 如果把 must 换成 can，语气有什么变化？</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="You should save a copy." aria-label="朗读 You should save a copy."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp">should</span> <span class="part">save</span> <span class="part">a copy.</span></div><div class="meaning">你应该保存一份副本。</div></div></div><div class="sentence"><button type="button" class="play" data-say="You should not change the original file." aria-label="朗读 You should not change the original file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp neg">should not</span> <span class="part">change</span> <span class="part">the original file.</span></div><div class="meaning">建议你不要修改原文件。</div></div></div><div class="sentence"><button type="button" class="play" data-say="You must keep the original file." aria-label="朗读 You must keep the original file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp">must</span> <span class="part">keep</span> <span class="part">the original file.</span></div><div class="meaning">你必须保留原文件。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="should"><b lang="en">should</b>应该，建议</button><button type="button" class="word" data-say="a copy"><b lang="en">a copy</b>一份副本</button><button type="button" class="word" data-say="original file"><b lang="en">original file</b>原文件</button><button type="button" class="word" data-say="keep"><b lang="en">keep</b>保留</button><button type="button" class="word" data-say="before"><b lang="en">before</b>在……之前</button></div></details><div class="hint"><strong>先连读 should not，再找动作</strong>复习答案：必须保存变成可以保存。You / should not / change / the original file. 对象是原文件，建议避免的动作是修改。这里的 should 给建议，must 才是硬性要求。只看见 not 还不能判断语气。</div><div class="try"><h3>试一试</h3><p>哪一组表示「建议不要」？</p><div class="align options"><button class="ghost" data-choice="0">must</button><button class="ghost" data-choice="1">should</button><button class="ghost" data-choice="2">should not</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">edit 是编辑，check 是查看，lunch 是午饭，station 是车站，at two 是两点。分清「在何处」和「在何时」。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　README · 编辑设置</h3><button type="button" class="play" data-say="You must open the file in folder A. You should save a copy in folder B. You should not edit the original file." aria-label="朗读 You must open the file in folder A. You should save a copy in folder B. You should not edit the original file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">You must open the file in folder A. You should save a copy in folder B. You should not edit the original file.</p></div><div class="para"><div class="row"><h3>B　出门前的便条</h3><button type="button" class="play" data-say="You should check the time before lunch. You must be at the station at two." aria-label="朗读 You should check the time before lunch. You must be at the station at two."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">You should check the time before lunch. You must be at the station at two.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A · 必须打开哪个文件？建议把副本存在哪儿？</summary><div class="reveal"><b lang="en">must open the file in folder A / should save a copy in folder B</b><p>必须打开 A 里的文件。建议把副本存到 B。两处 in 分别限定原文件和副本的位置。</p></div></details><details><summary>A · 建议不要编辑什么？能读成绝对禁止吗？</summary><div class="reveal"><b lang="en">should not edit the original file</b><p>建议别编辑原文件。这句的语气没有强到明令禁止。</p></div></details><details><summary>B · 哪个时间是硬要求？午饭前建议做什么？</summary><div class="reveal"><b lang="en">must be at the station at two / should check the time before lunch</b><p>两点必须在车站。午饭前建议看一下时间。before lunch 只补充查看时间的时机。</p></div></details><details class="extra"><summary>加练　You should not send the file to Eva. 能推出已经发给 Eva 了吗？</summary><div class="reveal">不能。这是关于发送行为的建议，没有说实际发没发。</div></details><details><summary>读完再看 · 两段参考译文</summary><p><b>A　</b>必须打开 A 文件夹里的文件。建议把一份副本存到 B 文件夹。建议不要编辑原文件。</p><p><b>B　</b>建议午饭前看一下时间。两点你必须在车站。</p></details><div class="endnote"><h3>最后 4 分钟</h3><p>把 A 段里三个动作和各自的语气配对。不要漏掉最后一个 not。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day3"><div class="row"><h2>12/24 周四 · 报错和禁令怎么区分？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">复习：You should not edit the file. 这是建议还是禁令？今天把同一个动作放在不同句子里。</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The app does not write to this file." aria-label="朗读 The app does not write to this file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part neg">does not</span> <span class="part">write</span> <span class="part">to this file.</span></div><div class="meaning">应用不往这个文件里写。</div></div></div><div class="sentence"><button type="button" class="play" data-say="The app cannot write to this file." aria-label="朗读 The app cannot write to this file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The app</span> <span class="part pp neg">cannot</span> <span class="part">write</span> <span class="part">to this file.</span></div><div class="meaning">应用无法往这个文件里写。</div></div></div><div class="sentence"><button type="button" class="play" data-say="You must not write to this file." aria-label="朗读 You must not write to this file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp neg">must not</span> <span class="part">write</span> <span class="part">to this file.</span></div><div class="meaning">你不得往这个文件里写。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="cannot"><b lang="en">cannot</b>不能，无法</button><button type="button" class="word" data-say="must not"><b lang="en">must not</b>不得，禁止</button><button type="button" class="word" data-say="read-only"><b lang="en">read-only</b>只读的</button><button type="button" class="word" data-say="delete"><b lang="en">delete</b>删除</button><button type="button" class="word" data-say="take photos"><b lang="en">take photos</b>拍照</button></div></details><div class="hint"><strong>谁在说这句话？</strong>复习答案：should not 是劝你别做。报错里 The app / cannot / write / to this file. 通常说明写不了。does not 描述行为，没说明有没有能力。规则里 You / must not / write 是明确禁止。cannot 常写成一个词，也可缩写成 can’t，在告示中也可能表示不允许。</div><div class="try"><h3>试一试</h3><p>哪组最明确表示「规则禁止删除」？</p><div class="align options"><button class="ghost" data-choice="0">does not delete</button><button class="ghost" data-choice="1">must not delete</button><button class="ghost" data-choice="2">should not delete</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">changes 指改动，flash 是闪光灯。先圈出地点或对象，再判断哪些是限制，哪些是建议。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　报错与操作说明</h3><button type="button" class="play" data-say="The file is read-only. The app cannot save changes to this file. You can save a copy. You must not delete the original file." aria-label="朗读 The file is read-only. The app cannot save changes to this file. You can save a copy. You must not delete the original file."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The file is read-only. The app cannot save changes to this file. You can save a copy. You must not delete the original file.</p></div><div class="para"><div class="row"><h3>B　展厅告示</h3><button type="button" class="play" data-say="You can take photos in Room A. You must not take photos in Room B. You should not use a flash in Room A." aria-label="朗读 You can take photos in Room A. You must not take photos in Room B. You should not use a flash in Room A."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">You can take photos in Room A. You must not take photos in Room B. You should not use a flash in Room A.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A · 为什么改动存不回去？还有哪种保存方式？</summary><div class="reveal"><b lang="en">read-only / cannot save changes / can save a copy</b><p>文件只读，应用无法把改动存回这个文件。你可以保存副本。</p></div></details><details><summary>A · 哪个动作被明令禁止？针对哪个文件？</summary><div class="reveal"><b lang="en">must not delete the original file</b><p>不得删除原文件。不能把这条禁令套到保存副本上。</p></div></details><details><summary>B · A、B 两个展厅分别能拍照吗？闪光灯呢？</summary><div class="reveal"><b lang="en">can take photos in Room A / must not take photos in Room B / should not use a flash in Room A</b><p>A 厅可拍，建议别开闪光灯。B 厅禁止拍照。最后一句只针对 A 厅。</p></div></details><details class="extra"><summary>加练　The app does not save photos. 能据此断定应用没有保存照片的能力吗？</summary><div class="reveal">不能。does not save 只说应用不保存照片，没有交代理由。</div></details><details><summary>读完再看 · 两段参考译文</summary><p><b>A　</b>文件是只读的。应用无法把改动保存到这个文件。你可以保存副本。你不得删除原文件。</p><p><b>B　</b>你可以在 A 厅拍照。B 厅禁止拍照。建议在 A 厅不要使用闪光灯。</p></details><div class="endnote"><h3>最后 4 分钟</h3><p>给三个例句各写一个短标签，再检查顺序是不是「不写、写不了、不准写」。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day4"><div class="row"><h2>12/25 周五 · 不做也行，还是做了就违规？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">复习：You must not delete the file. 如果删了，是否违反这句话？</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="You must print the form." aria-label="朗读 You must print the form."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp">must</span> <span class="part">print</span> <span class="part">the form.</span></div><div class="meaning">你必须打印表格。</div></div></div><div class="sentence"><button type="button" class="play" data-say="You must not print the form." aria-label="朗读 You must not print the form."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp neg">must not</span> <span class="part">print</span> <span class="part">the form.</span></div><div class="meaning">你不得打印表格。</div></div></div><div class="sentence"><button type="button" class="play" data-say="You do not have to print the form." aria-label="朗读 You do not have to print the form."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp neg">do not have to</span> <span class="part">print</span> <span class="part">the form.</span></div><div class="meaning">你不必打印表格。</div></div></div><div class="sentence"><button type="button" class="play" data-say="She does not have to print the form." aria-label="朗读 She does not have to print the form."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">She</span> <span class="part pp neg">does not have to</span> <span class="part">print</span> <span class="part">the form.</span></div><div class="meaning">她不必打印表格。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="have to"><b lang="en">have to</b>必须，得</button><button type="button" class="word" data-say="do not have to"><b lang="en">do not have to</b>不必</button><button type="button" class="word" data-say="print"><b lang="en">print</b>打印</button><button type="button" class="word" data-say="form"><b lang="en">form</b>表格</button><button type="button" class="word" data-say="add"><b lang="en">add</b>添加</button></div></details><div class="hint"><strong>用「跳过这一步行吗」自查</strong>复习答案：删了就违反禁令。You / do not have to / print / the form. 把 do not have to 一起读，意思是没有打印的义务。跳过可以，单凭这句也不能说打印违规。主语是 she、it 或 the client 时用 does not have to。缩写 don’t have to 和 doesn’t have to 也表示不必。</div><div class="try"><h3>试一试</h3><p>哪句表示「可以跳过打印这一步」且没有禁止打印？</p><div class="align options"><button class="ghost" data-choice="0">You do not have to print it.</button><button class="ghost" data-choice="1">You must not print it.</button><button class="ghost" data-choice="2">You must print it.</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">password 是密码，on your phone 是在你的手机上。只依据这两段示例规则判断，不补充现实中的要求。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　API · 提交表格</h3><button type="button" class="play" data-say="The client must send an ID. It does not have to send a photo. It must not send a password." aria-label="朗读 The client must send an ID. It does not have to send a photo. It must not send a password."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The client must send an ID. It does not have to send a photo. It must not send a password.</p></div><div class="para"><div class="row"><h3>B　活动报名</h3><button type="button" class="play" data-say="You must add your name to the form. You do not have to print it. You can show the form on your phone." aria-label="朗读 You must add your name to the form. You do not have to print it. You can show the form on your phone."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">You must add your name to the form. You do not have to print it. You can show the form on your phone.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A · 哪项必须发？哪项可以省？哪项绝对不能发？</summary><div class="reveal"><b lang="en">must send an ID / does not have to send a photo / must not send a password</b><p>编号必须发，照片可省，密码禁止发。两个 It 都指客户端。</p></div></details><details><summary>A · 只发编号、不发照片和密码，违反这三条吗？</summary><div class="reveal"><b lang="en">does not have to send a photo</b><p>不违反。编号已经发了，照片可省，密码也没有发。</p></div></details><details><summary>B · it 指什么？没有打印机怎么办？</summary><div class="reveal"><b lang="en">print it / show the form on your phone</b><p>it 指表格。名字必须填，表格不必打印，可以在手机上出示。</p></div></details><details class="extra"><summary>加练　She does not have to send the photo. 能推出她最终没有发送吗？</summary><div class="reveal">不能。不必发送只说明没有这个义务。She does not send the photo. 才是在描述她不发照片。</div></details><details><summary>读完再看 · 两段参考译文</summary><p><b>A　</b>客户端必须发送编号，不必发送照片，不得发送密码。</p><p><b>B　</b>你必须把名字填到表格上。不必打印表格，可以在手机上出示。</p></details><div class="endnote"><h3>最后 4 分钟</h3><p>遮住英语，用同一个 print 写出「必须、禁止、不必」三种表达，或指着例句逐一说中文。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day5"><div class="row"><h2>12/26 周六 · 哪种情况下要重试？</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button><button class="pill split" aria-pressed="false">看分组</button><button class="pill hide" aria-pressed="false">看译文</button></div></div><p class="lead">复习：The client does not have to send a photo. 这条规则禁止发照片吗？</p><div class="status" role="status"></div><div class="listen"><div class="sentence"><button type="button" class="play" data-say="The name is missing." aria-label="朗读 The name is missing."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">The name</span> <span class="part">is</span> <span class="part">missing.</span></div><div class="meaning">缺少名字。</div></div></div><div class="sentence"><button type="button" class="play" data-say="If the name is missing, you must add it." aria-label="朗读 If the name is missing, you must add it."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">If the name is missing,</span> <span class="part">you</span> <span class="part pp">must</span> <span class="part">add</span> <span class="part">it.</span></div><div class="meaning">如果缺少名字，你必须补上名字。</div></div></div><div class="sentence"><button type="button" class="play" data-say="You should check the name before you send the form." aria-label="朗读 You should check the name before you send the form."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><div><div class="english" lang="en"><span class="part">You</span> <span class="part pp">should</span> <span class="part">check</span> <span class="part">the name</span> <span class="part">before you send the form.</span></div><div class="meaning">发送表格前，建议你核对名字。</div></div></div></div><details class="gl"><summary>看词义 · 点词可听发音</summary><div class="words"><button type="button" class="word" data-say="if"><b lang="en">if</b>如果</button><button type="button" class="word" data-say="missing"><b lang="en">missing</b>缺少的</button><button type="button" class="word" data-say="again"><b lang="en">again</b>再次</button><button type="button" class="word" data-say="empty"><b lang="en">empty</b>空的</button><button type="button" class="word" data-say="full"><b lang="en">full</b>满的</button></div></details><div class="hint"><strong>看到 if，先把逗号前面放一边</strong>复习答案：不必发照片，没说禁止。If the name is missing, / you / must / add / it. 先读后半句「你必须补上它」，再补「如果缺少名字」。it 指名字。看到 if 不等于条件已经发生。before you send the form 表示发送表格之前。</div><div class="try"><h3>试一试</h3><p>If the file is empty, you must add a name. 哪块说明何时适用？</p><div class="align options"><button class="ghost" data-choice="0">you</button><button class="ghost" data-choice="1">must add a name</button><button class="ghost" data-choice="2">If the file is empty</button></div><div class="result" role="status" aria-live="polite"></div></div><div class="block"><h3>换一段自己读</h3><p class="sub">error 是错误，try again 是重试，car park 是停车场，park 作动词是停车，gate 是大门，ticket 是票。试着只把 if 和同一句的后半句配在一起。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　Spring 示例应用 · 报错帮助</h3><button type="button" class="play" data-say="If the ID is missing, the server returns an error. You must add the ID before you try again. You do not have to change the name." aria-label="朗读 If the ID is missing, the server returns an error. You must add the ID before you try again. You do not have to change the name."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">If the ID is missing, the server returns an error. You must add the ID before you try again. You do not have to change the name.</p></div><div class="para"><div class="row"><h3>B　停车场告示</h3><button type="button" class="play" data-say="If car park A is full, you can use car park B. You must not park at the gate. You should keep your ticket." aria-label="朗读 If car park A is full, you can use car park B. You must not park at the gate. You should keep your ticket."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">If car park A is full, you can use car park B. You must not park at the gate. You should keep your ticket.</p></div></div><p class="sub check">想好答案后，点题目核对。</p><details><summary>A · 哪种情况下谁会返回什么？</summary><div class="reveal"><b lang="en">If the ID is missing / the server returns an error</b><p>如果缺编号，服务器会返回错误。这里说的是程序行为。没说所有错误都因缺编号引起。</p></div></details><details><summary>A · 遇到这个错误，重试前必须补什么？还必须改什么吗？</summary><div class="reveal"><b lang="en">must add the ID before you try again / do not have to change the name</b><p>重试前必须补编号。名字不必改，也没有被禁止修改。</p></div></details><details><summary>B · A 停满后必须去 B 吗？能停在大门口吗？票要怎么处理？</summary><div class="reveal"><b lang="en">can use car park B / must not park at the gate / should keep your ticket</b><p>A 满了可以用 B，没说必须去 B。门口禁止停车。建议留好票。后两句各自独立，没写仅在 A 满时适用。</p></div></details><details class="extra"><summary>加练　If the file is empty, the app returns an error. 能确定现在文件是空的吗？</summary><div class="reveal">不能。if 只提出一种情况。The file is empty. 才直接说明文件是空的。</div></details><details><summary>读完再看 · 两段参考译文</summary><p><b>A　</b>如果缺编号，服务器会返回错误。重试前你必须补上编号，不必改名字。</p><p><b>B　</b>如果 A 停车场已满，你可以用 B 停车场。大门口禁止停车。建议保留停车票。</p></details><div class="endnote"><h3>最后 4 分钟</h3><p>把 A 段写成一句中文操作提示，包含报错条件、必须做的事和可省的事。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">下一课 →</button></div></section><section class="paper day" id="day6"><div class="row"><h2>12/27 周日 · 报表与社区花园</h2><div class="tools align"><button class="pill speed" aria-label="切换朗读语速" aria-pressed="true">慢速播放</button></div></div><p class="lead">先用 5 分钟回想 must not 和 do not have to。用 10 分钟通读，10 分钟答题，10 分钟核对。忙时用 4 分钟读 A，4 分钟做前四题，2 分钟标依据，稍后续做 B 再交卷。</p><div class="status" role="status"></div><div class="block"><h3>独立阅读</h3><p class="sub">两段都是新材料。每题 1 分，先独立选，再回原文找一句依据。拿不准也可以选，在笔记里记下题号。交卷前先别展开译文。</p></div><div class="passages"><div class="para"><div class="row"><h3>A　报表工具 · README</h3><button type="button" class="play" data-say="The app can copy a report from folder B to folder C. If the report is empty, the app returns an error. You must check the report before you try again. You do not have to change its name. You must not delete the report in folder B." aria-label="朗读 The app can copy a report from folder B to folder C. If the report is empty, the app returns an error. You must check the report before you try again. You do not have to change its name. You must not delete the report in folder B."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">The app can copy a report from folder B to folder C. If the report is empty, the app returns an error. You must check the report before you try again. You do not have to change its name. You must not delete the report in folder B.</p></div><div class="para"><div class="row"><h3>B　社区花园 · 访客须知</h3><button type="button" class="play" data-say="You must show your ticket at the gate. You do not have to print it. You can show it on your phone. You should bring water. If the red gate is closed, you can use the blue gate. You must not pick flowers." aria-label="朗读 You must show your ticket at the gate. You do not have to print it. You can show it on your phone. You should bring water. If the red gate is closed, you can use the blue gate. You must not pick flowers."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button></div><p lang="en">You must show your ticket at the gate. You do not have to print it. You can show it on your phone. You should bring water. If the red gate is closed, you can use the blue gate. You must not pick flowers.</p></div></div><details><summary>需要帮助时，点这里看生词</summary><p>report 报表，its name 它的名字，bring 带来，water 水，red 红色的，blue 蓝色的，closed 关着的，pick flowers 摘花。</p></details><div class="test-area"><div class="row tally"><h3>阅读自测</h3><span id="answered">已选 0 / 8</span></div><fieldset class="examq"><legend>1. A · 应用具备什么能力？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q0" value="0" data-opt="0"><span>从 C 把报表复制到 B</span></label><label class="examopt"><input type="radio" name="q0" value="1" data-opt="1"><span>从 B 把报表复制到 C</span></label><label class="examopt"><input type="radio" name="q0" value="2" data-opt="2"><span>已把报表移到了 C</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　从 B 把报表复制到 C</b></p><p lang="en">The app can copy a report from folder B to folder C.</p><p>from 指来源，to 指去向。can copy 表示能复制，不能推出已经移动。</p><button class="back" data-back="0">回看第 1 课 ↗</button></div></fieldset><fieldset class="examq"><legend>2. A · 文中哪种情况会让应用返回错误？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q1" value="0" data-opt="0"><span>报表为空</span></label><label class="examopt"><input type="radio" name="q1" value="1" data-opt="1"><span>报表在 B 中</span></label><label class="examopt"><input type="radio" name="q1" value="2" data-opt="2"><span>报表没有改名</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　报表为空</b></p><p lang="en">If the report is empty, the app returns an error.</p><p>逗号前的 if 引出条件，empty 表示空。</p><button class="back" data-back="5">回看第 6 课 ↗</button></div></fieldset><fieldset class="examq"><legend>3. A · 重试前必须做什么？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q2" value="0" data-opt="0"><span>删除 B 中的报表</span></label><label class="examopt"><input type="radio" name="q2" value="1" data-opt="1"><span>改报表名</span></label><label class="examopt"><input type="radio" name="q2" value="2" data-opt="2"><span>检查报表</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　检查报表</b></p><p lang="en">You must check the report before you try again.</p><p>must 管的是 check，before 指明先检查，再重试。</p><button class="back" data-back="1">回看第 2 课 ↗</button></div></fieldset><fieldset class="examq"><legend>4. A · 哪一对理解准确？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q3" value="0" data-opt="0"><span>禁止改名，不必删除 B 中的报表</span></label><label class="examopt"><input type="radio" name="q3" value="1" data-opt="1"><span>不必改名，禁止删除 B 中的报表</span></label><label class="examopt"><input type="radio" name="q3" value="2" data-opt="2"><span>必须改名，可以删除 B 中的报表</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　不必改名，禁止删除 B 中的报表</b></p><p lang="en">You do not have to change its name. You must not delete the report in folder B.</p><p>do not have to 取消改名的必要性。must not 明确禁止删除 B 中的报表。</p><button class="back" data-back="4">回看第 5 课 ↗</button></div></fieldset><fieldset class="examq"><legend>5. B · 两个 it 指什么？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q4" value="0" data-opt="0"><span>入场票</span></label><label class="examopt"><input type="radio" name="q4" value="1" data-opt="1"><span>手机</span></label><label class="examopt"><input type="radio" name="q4" value="2" data-opt="2"><span>大门</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　入场票</b></p><p lang="en">You must show your ticket at the gate. You do not have to print it. You can show it on your phone.</p><p>被打印和出示的都是 ticket。phone 只是出示票所用的设备。</p><button class="back" data-back="0">回看第 1 课 ↗</button></div></fieldset><fieldset class="examq"><legend>6. B · 没打印票，怎样做符合文中要求？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q5" value="0" data-opt="0"><span>不必出示票</span></label><label class="examopt"><input type="radio" name="q5" value="1" data-opt="1"><span>必须先去打印</span></label><label class="examopt"><input type="radio" name="q5" value="2" data-opt="2"><span>在门口用手机出示票</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　在门口用手机出示票</b></p><p lang="en">You must show your ticket at the gate. You do not have to print it. You can show it on your phone.</p><p>必须出示票。不必打印，可以用手机出示。</p><button class="back" data-back="4">回看第 5 课 ↗</button></div></fieldset><fieldset class="examq"><legend>7. B · 关于带水和摘花，哪项准确？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q6" value="0" data-opt="0"><span>必须带水，建议别摘花</span></label><label class="examopt"><input type="radio" name="q6" value="1" data-opt="1"><span>建议带水，禁止摘花</span></label><label class="examopt"><input type="radio" name="q6" value="2" data-opt="2"><span>建议带水，可以摘花</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　建议带水，禁止摘花</b></p><p lang="en">You should bring water. You must not pick flowers.</p><p>should 表示建议。must not 表示禁止。若读反了禁令，再看第 4 课。</p><button class="back" data-back="2">回看第 3 课 ↗</button></div></fieldset><fieldset class="examq"><legend>8. B · 红门关着时，原文给了什么选择？</legend><div class="testopts"><label class="examopt"><input type="radio" name="q7" value="0" data-opt="0"><span>可以走蓝门</span></label><label class="examopt"><input type="radio" name="q7" value="1" data-opt="1"><span>必须走蓝门</span></label><label class="examopt"><input type="radio" name="q7" value="2" data-opt="2"><span>蓝门也关着</span></label></div><div class="correction" hidden><b class="mark"></b><p><b>参考答案　可以走蓝门</b></p><p lang="en">If the red gate is closed, you can use the blue gate.</p><p>if 给出红门关闭的条件。can 允许走蓝门，没有说这是唯一选择。</p><button class="back" data-back="5">回看第 6 课 ↗</button></div></fieldset><div class="actions align"><button id="grade" class="primary">交卷看解析</button><button class="ghost" id="redo" hidden>重新做题</button></div><div id="score" role="status" tabindex="-1"></div></div><noscript><details><summary>展开核对周测答案</summary><p>1. 从 B 把报表复制到 C　The app can copy a report from folder B to folder C.　from 指来源，to 指去向。can copy 表示能复制，不能推出已经移动。</p><p>2. 报表为空　If the report is empty, the app returns an error.　逗号前的 if 引出条件，empty 表示空。</p><p>3. 检查报表　You must check the report before you try again.　must 管的是 check，before 指明先检查，再重试。</p><p>4. 不必改名，禁止删除 B 中的报表　You do not have to change its name. You must not delete the report in folder B.　do not have to 取消改名的必要性。must not 明确禁止删除 B 中的报表。</p><p>5. 入场票　You must show your ticket at the gate. You do not have to print it. You can show it on your phone.　被打印和出示的都是 ticket。phone 只是出示票所用的设备。</p><p>6. 在门口用手机出示票　You must show your ticket at the gate. You do not have to print it. You can show it on your phone.　必须出示票。不必打印，可以用手机出示。</p><p>7. 建议带水，禁止摘花　You should bring water. You must not pick flowers.　should 表示建议。must not 表示禁止。若读反了禁令，再看第 4 课。</p><p>8. 可以走蓝门　If the red gate is closed, you can use the blue gate.　if 给出红门关闭的条件。can 允许走蓝门，没有说这是唯一选择。</p></details></noscript><details><summary>读完再看 · 两段参考译文</summary><p><b>A　</b>应用能把一份报表从 B 文件夹复制到 C 文件夹。如果报表为空，应用会返回错误。重试前必须检查报表。不必改报表名。不得删除 B 里的报表。</p><p><b>B　</b>你必须在门口出示票。不必打印，可以用手机出示。建议带水。如果红门关着，可以走蓝门。禁止摘花。</p></details><div class="endnote"><h3>读完后怎么复习</h3><p>7～8 分：换掉文件夹名，隔天再讲一次规则，下一周可接着练 if 和 when。5～6 分：按错题下的课次重读例句，再做错题。0～4 分：先读第 1～3 课各一句，再用第 5 课同一个 print 对比三句，分两天重做 A、B。无论几分，第 4 或 6 题错了，先回第 5 课。</p><textarea class="daily" aria-label="本课的笔记" rows="3" placeholder="在这里写下你的答案或卡住的句子……"></textarea></div><div class="row end"><label><input type="checkbox" class="complete">这课已完成</label><button class="primary next">写下本周反馈</button></div></section></article>
+<p class="sub source">例句和短文均为原创练习。技术段落描述示例程序的行为。</p><aside class="info">
+<details id="how"><summary>每天 35 分钟怎么安排？</summary><p><b>5 分钟复习。</b> 周一先做三道旧知识新题。其余日子只看课首英文，先自己说意思，再核对。</p><p><b>8 分钟认词。</b> 一次记三到五组，连动作一起记，如 include a name（包含名字）。不要求拼写。</p><p><b>10 分钟拆句。</b> 先找谁，再看 can、must、should 及紧跟的 not，然后找动作、对象、方向。自己拆好再点「看分组」「看译文」。</p><p><b>8 分钟读短文。</b> 每段大约四分钟，先用中文作答，再从英文里找依据。点开题目后才看解析。</p><p><b>4 分钟回顾。</b> 在笔记里写一句最怕读反的英文和你的理解，或完成加练。周日按周测计时。</p>
+<p><b>忙时练 10 分钟。</b> 用 2 分钟认词，4 分钟拆一句话，4 分钟读 A 段并答第一题。下次从停下的地方继续。</p>
+<p><b>听不到声音时，</b>将文件下载到电脑，用 Edge 或 Chrome 打开，确认系统有可用的英语语音。朗读是可选项，关掉声音也可以完成全部阅读练习。</p>
+</details>
+<details><summary>前四周的阅读目标</summary><div class="road"><div><b>第 1 周 · 找主干</b><p>谁做了什么？it 指谁？</p></div><div><b>第 2 周 · 方向</b><p>from 是起点，to 可指终点，in 可指位置。</p></div><div><b>第 3 周 · 读规则</b><p>能做、必须做、建议做。读到否定要连起来看。</p></div><div><b>第 4 周 · 条件和结果</b><p>计划从 if 和 when 入手，找出一条说明何时适用。</p></div></div><p class="sub">周数只用来安排内容。上一周的句子还读不懂，就换几个熟悉的词再练。</p></details>
+<details id="review"><summary>把练习情况发给噜噜</summary>
+<p>把一条卡住的英文原句和你猜的意思写下来。复制到聊天里，我可以据此调整下一周的难度。</p>
+<textarea id="note" rows="5" aria-label="本周练习反馈" spellcheck="false">第 3 周｜练了 __ 课，平均 __ 分钟
+周一复习 __ / 3，周测 __ / 8，错题号 __
+卡住的原句：
+我当时读成：
+下周想多练：</textarea>
+<div class="align"><button id="copy" type="button" class="ghost">复制反馈</button><span id="feedback" role="status"></span></div>
+</details></aside>
+<footer><span id="saveInfo">打卡和笔记只保存在当前浏览器里，不会自动发给我。</span><button type="button" class="ghost" id="home">回到顶部 ↑</button></footer>
+<noscript>以下是可直接阅读的完整材料。下载文件后，用浏览器打开并启用 JavaScript 可使用打卡、朗读等功能。</noscript>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.day')], tabs=[...document.querySelectorAll('[data-day]')], picks=[["The app can ___ data from a file. 选出 can 后的动词。", ["reads", "read", "reading"], 1, "can 后用原形 read。", "平常说 The app reads，加 can 后把 reads 还原。"], ["规定文件必须在 A 中。The file must ___ in folder A.", ["be", "is", "has"], 0, "must 后用原形 be。", "is 表示现在的状态，放到 must 后要换成原形。"], ["哪一组表示「建议不要」？", ["must", "should", "should not"], 2, "should not 是建议避免。", "先找表示建议的 should，再看它有没有带 not。"], ["哪组最明确表示「规则禁止删除」？", ["does not delete", "must not delete", "should not delete"], 1, "must not delete 明确表示不得删除。", "does not 说行为，should not 给建议。再找语气最强的一项。"], ["哪句表示「可以跳过打印这一步」且没有禁止打印？", ["You do not have to print it.", "You must not print it.", "You must print it."], 0, "不必打印。否定的是必须做这件事的要求。", "先把 must not 译成禁止，把 must 译成必须，剩下哪句没有要求？"], ["If the file is empty, you must add a name. 哪块说明何时适用？", ["you", "must add a name", "If the file is empty"], 2, "if 开头的这一块限定了后面的要求。", "先读到逗号。哪一块能翻译成「如果……」？"], null], key="read-english-week3-site";
+let st={},saveEnabled=true,activeButton,generation=0;
+try{st=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{saveEnabled=false}
+const thisBook = {n:3};
+const requested = Number(new URLSearchParams(location.search).get("lesson"))-1;
+let current=pages[requested]?requested:pages[st.day]?st.day:0,slow=st.slow??true;
+function stop(){
+ generation++;
+ if(activeButton)activeButton.classList.remove('playing');
+ activeButton=null;
+ if('speechSynthesis' in window)window.speechSynthesis.cancel()
+}
+function speak(btn){
+ stop();
+ const flag=generation, tip=pages[current].querySelector('.status');
+ tip.textContent='';
+ const unavailable=()=>{if(generation===flag){tip.textContent='当前没有可用的英文朗读。请下载后用浏览器打开，或在语音对话里跟读。';btn.classList.remove('playing')}};
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){unavailable();return}
+ try{
+  const engine=window.speechSynthesis, utterance=new SpeechSynthesisUtterance(btn.dataset.say);
+  const voices=engine.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+  const voice=voices.find(v=>/^en[-_]US$/i.test(v.lang)&&v.localService)||voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices[0];
+  if(voice)utterance.voice=voice;
+  utterance.lang=voice?.lang||'en-US';utterance.rate=slow ? 0.76 : 1;
+  activeButton=btn;btn.classList.add('playing');
+  utterance.onerror=unavailable;
+  utterance.onend=()=>{if(flag===generation){btn.classList.remove('playing');activeButton=null}};
+  engine.speak(utterance);
+  setTimeout(()=>{if(flag===generation&&activeButton===btn){stop();if(!tip.textContent)tip.textContent='如果没有声音，请试试用装有英语语音的浏览器打开文件。'}},15000)
+ }catch{unavailable()}
+}
+
+function save(){
+ const data={day:current,slow,answers,graded,done:pages.map(p=>p.querySelector('.complete').checked),notes:pages.map(p=>p.querySelector('.daily').value),feedback:$('note').value};
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{saveEnabled=false}
+ if(!saveEnabled)$('saveInfo').textContent='当前浏览器无法保存进度。请在关闭页面前复制笔记。'
+}
+function refresh(){
+ const n=pages.reduce((acc,p,i)=>{
+  const checked=p.querySelector('.complete').checked;
+  tabs[i].classList.toggle('done',checked);
+  tabs[i].setAttribute('aria-pressed',String(i===current));
+  const speed=p.querySelector('.speed');
+  speed.setAttribute('aria-pressed',String(slow));
+  speed.textContent=slow?'慢速播放':'正常语速';
+  return acc+Number(checked);
+ },0);
+ $('count').textContent='已练 '+n+' / '+pages.length+' 课';
+ $('prog').firstElementChild.style.width=(100*n/pages.length)+'%'
+}
+function change(i){
+ stop();current=i;
+ studyLib.set('books:last',{n:thisBook.n,day:i});
+ if (location.protocol==='https:' || location.protocol==='http:') {
+   const url=new URL(location.href);
+   url.searchParams.set('lesson',i+1);
+   if (url.hash==='#note' && i!==requested) url.hash='';
+   history.replaceState(null,'',url);
+ }
+ document.querySelector('.pace').hidden=i===6;
+ pages.forEach((p,k)=>{p.hidden=i!==k});
+ refresh();save()
+}
+const keys=[1, 0, 2, 1, 0, 2, 1, 0], items=[...document.querySelectorAll('.examq')];
+let answers=keys.map((_,j)=>Number.isInteger(st.answers?.[j])?st.answers[j]:-1);
+let graded=!!st.graded && answers.every(v=>v>=0);
+function resultLine(){
+ const mistakes=answers.flatMap((val,i)=>val===keys[i]?[]:[i+1]);
+ return '第 3 周自测得分 '+(keys.length-mistakes.length)+' / '+keys.length+'。'+(mistakes.length?'请帮我复习第 '+mistakes.join('、')+' 题。':'我想试一段新材料。');
+}
+function paintExam(){
+ const total=answers.filter(v=>v>=0).length;
+ $('answered').textContent='已选 '+total+' / '+keys.length;
+ $('grade').hidden=graded;$('redo').hidden=!graded;
+ items.forEach((item,i)=>{
+  const labels=item.querySelectorAll('.examopt');
+  item.querySelectorAll('[data-opt]').forEach((radio,j)=>{
+   radio.checked=answers[i]===j;radio.disabled=graded;
+   labels[j].classList.toggle('rightanswer',graded&&j===keys[i]);
+   labels[j].classList.toggle('wronganswer',graded&&j===answers[i]&&answers[i]!==keys[i]);
+  });
+  item.querySelector('.correction').hidden=!graded;
+  item.querySelector('.mark').textContent=graded?(answers[i]===keys[i]?'答对了':'再看一遍'):'';
+ });
+ const score=answers.filter((v,i)=>v===keys[i]).length;
+ $('score').textContent=graded?'你答对了 '+score+' / '+keys.length+' 题。每道题下方都有英文依据和解析。':'';
+}
+items.forEach((item,i)=>{
+ item.querySelectorAll('[data-opt]').forEach((b,j)=>b.onchange=()=>{if(b.checked&&!graded){answers[i]=j;paintExam();save()}});
+ const back=item.querySelector('.back');
+ back.onclick=()=>{change(Number(back.dataset.back));$('days').scrollIntoView({block:'start'})};
+});
+$('grade').onclick=()=>{
+ const i=answers.indexOf(-1);
+ if(i>=0){
+   $('score').textContent='第 '+(i+1)+' 题还没选，请答完后再交卷。';
+   items[i].scrollIntoView({block:'center'});items[i].querySelector('[data-opt]').focus({preventScroll:true});return;
+ }
+ graded=true;paintExam();save();$('score').focus({preventScroll:true});
+};
+$('redo').onclick=()=>{
+ answers=keys.map(()=>-1);graded=false;paintExam();save();
+ pages[6].querySelector('.passages').scrollIntoView({block:'start'})
+};
+paintExam();
+
+$('note').value=st.feedback??$('note').value;
+$('note').oninput=()=>{save();$('feedback').textContent=''};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText((graded?resultLine()+'\n':'')+$('note').value);$('feedback').textContent='已复制，回到聊天粘贴即可。'}catch{$('note').select();$('feedback').textContent='文字已选中，请手动复制。'}
+};
+$('home').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+pages.forEach((p,i)=>{
+ tabs[i].onclick=()=>change(i);
+ const hide=p.querySelector('.hide');
+ if(hide){
+  const split=p.querySelector('.split');
+  split.onclick=()=>{
+    const visible=split.getAttribute('aria-pressed')!=='true';
+    split.setAttribute('aria-pressed',String(visible));
+    split.textContent=visible?'收起分组':'看分组';
+    p.querySelector('.listen').classList.toggle('grouped',visible)
+  };
+  const translate=visible=>{
+   hide.setAttribute('aria-pressed',String(visible));
+   hide.textContent=visible?'收起译文':'看译文';
+   p.querySelectorAll('.meaning').forEach(el=>el.hidden=!visible)
+  };
+  translate(false);hide.onclick=()=>translate(hide.getAttribute('aria-pressed')!=='true');
+ }
+ p.querySelector('.speed').onclick=()=>{slow=!slow;refresh();save()};
+ p.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b));
+ p.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+  const correct=+b.dataset.choice===picks[i][2];
+  p.querySelectorAll('[data-choice]').forEach(opt=>opt.classList.remove('chosen','missed'));
+  b.classList.add(correct?'chosen':'missed');
+  p.querySelector('.result').textContent=picks[i][correct?3:4]
+ });
+ const note=p.querySelector('.daily'), done=p.querySelector('.complete');
+ note.value=st.notes?.[i]||'';note.oninput=save;
+ done.checked=!!st.done?.[i];done.onchange=()=>{refresh();save()};
+ p.querySelector('.next').onclick=()=>{
+  if(i+1<pages.length){change(i+1);$('days').scrollIntoView({block:'start'})}
+  else{stop();$('review').open=true;$('review').scrollIntoView({block:'center'});$('note').focus({preventScroll:true})}
+ }
+});
+document.body.classList.add('ready');change(current);
+
+</script>
+<script>
+(()=>{
+ const {byId,icon,toggle,saved,markNav}=studyLib;markNav('home');
+ const fav=byId('star'),week=thisBook.n;
+ const draw=()=>{const on=saved(week);fav.innerHTML=icon('save',17)+(on?'已收藏':'收藏本周');fav.setAttribute('aria-pressed',String(on))};
+ fav.onclick=()=>{toggle(week);draw()};draw();
+ byId('grab').insertAdjacentHTML('afterbegin',icon('download',17));
+ if(location.hash==='#note'){requestAnimationFrame(()=>{const field=document.querySelector('.day:not([hidden]) .daily');if(field){field.scrollIntoView({block:'center'});field.focus({preventScroll:true})}})}
+ window.addEventListener('pageshow',draw);
+})();
+</script></body></html>
