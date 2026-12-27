@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9e9">
+  <title>转转乐 · 随机选择转盘</title>
+  <link rel="icon" href="./dice.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./stickers.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sound" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor"/>
+      <path d="M16 8a5.8 5.8 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+    </symbol>
+    <symbol id="silent" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor"/>
+      <path d="m16 9 6 6m0-6-6 6"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+    </symbol>
+    <symbol id="shrink" viewBox="0 0 24 24">
+      <path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/>
+    </symbol>
+    <symbol id="history" viewBox="0 0 24 24">
+      <path d="M3 11a9 9 0 1 1 2.1 7M3 5.5V11h5.5M12 7.5V12l3.5 2"/>
+    </symbol>
+    <symbol id="edit" viewBox="0 0 24 24">
+      <path d="M4.4 15.2 16.7 2.9a2 2 0 0 1 2.9 0l1.5 1.5a2 2 0 0 1 0 2.9L8.8 19.6 3 21zM14.5 5.1l4.4 4.4M4.6 15.2l4.2 4.2"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24">
+      <path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.4-1.4 4.8-3.4m4.4-6.1C15.5 7 16.6 6 18 6h3m-3-3 3 3-3 3"/>
+    </symbol>
+    <symbol id="delete" viewBox="0 0 24 24">
+      <path d="M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24">
+      <path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>
+    </symbol>
+    <symbol id="grip" viewBox="0 0 16 24">
+      <g fill="currentColor" stroke="none">
+        <circle cx="5" cy="5" r="1.65"/><circle cx="11" cy="5" r="1.65"/>
+        <circle cx="5" cy="12" r="1.65"/><circle cx="11" cy="12" r="1.65"/>
+        <circle cx="5" cy="19" r="1.65"/><circle cx="11" cy="19" r="1.65"/>
+      </g>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M5 4.3a1.4 1.4 0 0 1 2.1-1.2l13.1 7.7a1.4 1.4 0 0 1 0 2.4L7.1 20.9A1.4 1.4 0 0 1 5 19.7Z"/>
+    </symbol>
+    <symbol id="again" viewBox="0 0 24 24">
+      <path d="M20.5 11a8.5 8.5 0 1 0-1 5M21 5v6h-6"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 48 56">
+      <path d="M24 2C21 20 19 24 2 28c17 4 19 8 22 26 3-18 5-22 22-26C29 24 27 20 24 2Z"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <h1><img src="./dice.svg" width="58" height="58" alt="">转转乐</h1>
+    <nav aria-label="游戏工具">
+      <button id="audio" class="round raised" type="button" aria-label="关闭音效" title="关闭音效">
+        <svg class="icon"><use href="#sound"/></svg>
+      </button>
+      <button id="fullscreen" class="round raised" type="button" aria-label="进入全屏" title="进入全屏">
+        <svg class="icon"><use href="#expand"/></svg>
+      </button>
+      <button id="open-history" class="raised" type="button" aria-label="历史记录">
+        <svg class="icon"><use href="#history"/></svg><span>历史记录</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="machine" aria-label="随机选择转盘">
+      <svg class="doodles" viewBox="-300 -300 600 600" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <g transform="translate(-315 -222)"><use href="#spark" width="50" height="60" fill="#ffda38"/></g>
+          <g transform="translate(-273 -246)"><use href="#spark" width="25" height="30" fill="white" stroke-width="5"/></g>
+          <path d="M-323 64l-25 5m34 15-18 13M-321 42l-13-3" stroke-width="5"/>
+          <path d="M-330 144c-10 93 84 131 83 76-1-40-95-11-52 44q36 42 104-21"
+                stroke-dasharray="8 10" stroke-width="3.5"/>
+          <path d="m-218 246 24-4-4 24"/>
+          <g transform="translate(266 -250) rotate(11)">
+            <path fill="#89ddfa" d="M0 0 49-18 32 10l23-2L3 57l14-34-19 3Z"/>
+            <path stroke="white" d="m6 7 22-10" stroke-width="4"/>
+          </g>
+          <g transform="translate(272 151)"><use href="#spark" width="44" height="52" fill="#ff8c9e"/></g>
+          <g transform="translate(248 198)"><use href="#spark" width="26" height="32" fill="#ffda38" stroke-width="5"/></g>
+          <path d="M-61-312l-13-16m2 32-21-6m154-10 13-16m-2 32 21-6" stroke-width="5"/>
+        </g>
+      </svg>
+      <button id="wheel" type="button" aria-label="点击转盘开始旋转" aria-keyshortcuts="Space">
+        <svg class="disc" viewBox="-300 -300 600 600" aria-hidden="true">
+          <g id="trails" stroke-linecap="round" fill="none" opacity="0">
+            <circle r="307" stroke="currentColor" stroke-width="4" stroke-dasharray="127 58 23 296 82 378"/>
+            <circle r="317" stroke="#ff655c" stroke-width="6" stroke-dasharray="54 178 113 651"/>
+            <circle r="320" stroke="#43badd" stroke-width="5" stroke-dasharray="84 289 24 608" transform="rotate(80)"/>
+          </g>
+          <g stroke="currentColor" stroke-width="5">
+            <circle cy="9" r="293" fill="currentColor"/>
+            <circle cy="5" r="293" fill="#ff9e19"/>
+            <circle r="293" fill="#ffcf28"/>
+            <circle r="287" fill="none" stroke="#fff482" stroke-width="5"/>
+          </g>
+          <g id="lights"></g>
+          <g id="rotor"></g>
+          <circle r="259" fill="none" stroke="currentColor" stroke-width="4.5"/>
+          <circle r="254" fill="none" stroke="#fff" opacity=".18" stroke-width="5"/>
+          <circle id="glints" r="248" stroke="white" stroke-width="5" stroke-linecap="round"
+            stroke-dasharray="108 35 15 107 49 205" fill="none" opacity="0"/>
+        </svg>
+        <svg class="hub" viewBox="-80 -80 160 160" aria-hidden="true">
+          <circle r="71.5" cy="6" fill="currentColor"/>
+          <circle r="69" fill="#efe7d9" stroke="currentColor" stroke-width="5"/>
+          <circle r="64" cy="-3" fill="#fffef9"/>
+          <g transform="translate(-51 -20) rotate(-6 51 20) skewX(-8)" fill="currentColor" fill-rule="evenodd">
+            <path d="M45 19v20q-8 5-19 5Q5 44 5 22 5 0 27 0q13 0 18 11l-11 5q-2-6-8-6-9 0-9 12t10 12q4 0 7-2v-5h-9v-8Z"/>
+            <path d="M68 0q20 0 20 22T68 44 48 22 68 0Zm0 10q-8 0-8 12t8 12 8-12-8-12Z"/>
+            <path d="M92 1h14l-3 27h-9ZM91 38a7 7 0 1 0 14 0 7 7 0 1 0-14 0Z"/>
+          </g>
+        </svg>
+        <svg class="pointer" viewBox="0 0 84 105" aria-hidden="true">
+          <g id="needle" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+            <path d="M8 42a34 34 0 1 1 68 0c0 13-23 49-29 57q-5 6-10 0C31 91 8 55 8 42Z" fill="currentColor"/>
+            <path d="M8 38a34 34 0 1 1 68 0C76 51 53 87 47 95q-5 6-10 0C31 87 8 51 8 38Z" fill="#ff514b"/>
+            <path d="M17 34q2-14 16-19" fill="none" stroke="#ffbcb7" stroke-linecap="round"/>
+            <circle cx="42" cy="38" r="11" fill="#fff9e9" stroke-width="4"/>
+          </g>
+        </svg>
+      </button>
+      <p class="hint">点击转盘或按 <kbd>Space</kbd> 键开始</p>
+    </section>
+
+    <section class="panel paper" aria-label="转盘设置">
+      <div class="topic">
+        <h2 id="topic"></h2>
+        <input id="topic-input" aria-label="转盘标题" maxlength="32" hidden>
+        <button id="rename" type="button" aria-label="编辑标题" title="编辑标题">
+          <svg class="icon"><use href="#edit"/></svg>
+        </button>
+      </div>
+      <div class="toolbar">
+        <h3>选项列表 <span id="count"></span></h3>
+        <button id="mix" type="button"><svg class="icon"><use href="#shuffle"/></svg>打乱</button>
+        <button id="clear" type="button"><svg class="icon"><use href="#delete"/></svg>清空</button>
+      </div>
+      <div id="options" role="list" aria-label="可编辑选项"></div>
+      <template id="row">
+        <div class="option" role="listitem">
+          <button class="grip" type="button" aria-label="拖动排序，也可以用上下方向键移动" title="拖动排序或用上下方向键移动">
+            <svg class="icon"><use href="#grip"/></svg>
+          </button>
+          <span class="dot"></span>
+          <input type="text" maxlength="40" autocomplete="off" placeholder="输入选项…">
+          <button class="remove" type="button" title="移除选项"><svg class="icon"><use href="#close"/></svg></button>
+        </div>
+      </template>
+      <div class="actions">
+        <button id="add" type="button"><svg class="icon"><use href="#plus"/></svg>添加选项</button>
+        <button id="bulk" type="button"><svg class="icon"><use href="#list"/></svg>批量编辑</button>
+      </div>
+      <button id="spin" type="button" class="primary raised" aria-keyshortcuts="Space">
+        <svg class="icon"><use href="#play"/></svg><span>开始旋转</span>
+      </button>
+    </section>
+  </main>
+
+  <dialog id="bulk-dialog" class="paper" aria-labelledby="bulk-title">
+    <button class="dismiss" type="button" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="bulk-title">批量编辑</h2>
+    <p id="bulk-help">每行一个选项，也可以用逗号或顿号分隔。</p>
+    <textarea id="lines" rows="8" aria-label="批量输入选项" aria-describedby="bulk-help" autofocus></textarea>
+    <p id="bulk-count" aria-live="polite"></p>
+    <button id="apply" class="primary raised" type="button">保存选项</button>
+  </dialog>
+  <dialog id="history-dialog" class="paper" aria-labelledby="history-title">
+    <button class="dismiss" type="button" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="history-title">历史记录</h2>
+    <ol id="records"></ol>
+    <button id="erase" type="button"><svg class="icon"><use href="#delete"/></svg><span>清空记录</span></button>
+  </dialog>
+  <dialog id="result" aria-labelledby="winner">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="paper result-card">
+      <button class="dismiss" type="button" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+      <div class="prize" aria-hidden="true">
+        <svg viewBox="-24 -16 128 112">
+          <g stroke="currentColor" stroke-linejoin="round" stroke-width="5">
+            <use href="#spark" x="-23" y="14" width="18" height="22" fill="#ffda38"/>
+            <use href="#spark" x="80" y="53" width="19" height="23" fill="#ff8c9e"/>
+          </g>
+          <g id="prize-icon"></g>
+        </svg>
+      </div>
+      <p>就决定是你啦！</p>
+      <h2 id="winner"></h2>
+      <button id="repeat" class="primary raised" type="button" autofocus>
+        <svg class="icon"><use href="#again"/></svg>再转一次
+      </button>
+      <button id="exclude" type="button">移除此项</button>
+    </div>
+  </dialog>
+  <div class="toast" role="status" hidden>
+    <span></span><button id="undo" type="button">撤销</button>
+  </div>
+</body>
+</html>
